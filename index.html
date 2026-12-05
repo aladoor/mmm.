@@ -1,0 +1,6709 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA STORE</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#f7f7f9;
+--btn:#6d4aff;
+--text:#17171d;
+--muted:#777
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);
+color:var(--text);
+padding-bottom:90px
+}
+
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer}
+
+.header{
+position:sticky;
+top:0;
+z-index:30;
+background:#fffffff0;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #eee;
+padding:12px 4%
+}
+
+.headerInner{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px
+}
+
+.logo{
+width:45px;
+height:45px;
+border-radius:13px;
+object-fit:cover
+}
+
+.brand h2{font-size:18px}
+.brand small{color:#888;font-size:11px}
+
+.headerBtns{
+display:flex;
+gap:8px
+}
+
+.headerBtn{
+width:43px;
+height:43px;
+background:white;
+border:1px solid #eee;
+border-radius:12px;
+position:relative
+}
+
+.badge{
+position:absolute;
+top:-5px;
+left:-5px;
+background:#e33;
+color:#fff;
+width:19px;
+height:19px;
+border-radius:50%;
+font-size:10px;
+display:grid;
+place-items:center
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:18px 4%
+}
+
+.banner{
+position:relative;
+height:225px;
+border-radius:24px;
+overflow:hidden;
+margin-bottom:20px;
+box-shadow:0 12px 35px #0002
+}
+
+#bannerContent{
+position:absolute;
+inset:0
+}
+
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#000b,#0001);
+display:flex;
+align-items:center;
+padding:7%;
+color:white
+}
+
+.overlay h1{
+font-size:38px;
+margin-bottom:10px
+}
+
+.overlay p{
+margin-bottom:18px;
+color:#eee
+}
+
+.bannerBtn{
+background:white;
+padding:12px 22px;
+border-radius:11px;
+font-weight:bold
+}
+
+.search{
+position:relative;
+margin-bottom:25px
+}
+
+.search input{
+width:100%;
+border:1px solid #e5e5eb;
+border-radius:14px;
+background:white;
+padding:15px 45px 15px 15px;
+outline:none
+}
+
+.search span{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%)
+}
+
+.sectionHead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:13px
+}
+
+.sectionHead h2{font-size:20px}
+.sectionHead span{
+font-size:12px;
+color:#888
+}
+
+.categories{
+display:flex;
+gap:15px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:10px;
+margin-bottom:28px
+}
+
+.categories::-webkit-scrollbar,
+.track::-webkit-scrollbar{display:none}
+
+.category{
+min-width:90px;
+text-align:center;
+cursor:pointer
+}
+
+.category img{
+width:78px;
+height:78px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+box-shadow:0 5px 15px #0002;
+transition:.2s
+}
+
+.category:hover img{
+transform:translateY(-4px)
+}
+
+.category p{
+font-size:12px;
+font-weight:bold;
+margin-top:6px
+}
+
+.track{
+display:flex;
+gap:14px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:8px
+}
+
+.product{
+min-width:210px;
+width:210px;
+background:transparent;
+border:none;
+overflow:hidden;
+position:relative;
+transition:.2s
+}
+
+.product:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 25px #0002
+}
+
+.product img{
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+cursor:pointer;
+border-radius:17px
+}
+
+.heart{
+position:absolute;
+top:10px;
+left:10px;
+width:35px;
+height:35px;
+border-radius:50%;
+background:#fffffff5;
+z-index:2;
+font-size:18px
+}
+
+.info{padding:12px}
+
+.info h3{
+font-size:14px;
+margin-bottom:7px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+.price{
+display:flex;
+gap:8px;
+align-items:center
+}
+
+.new{
+color:var(--btn);
+font-size:17px;
+font-weight:bold
+}
+
+.old{
+text-decoration:line-through;
+color:#aaa;
+font-size:12px
+}
+
+.stock{
+font-size:11px;
+color:#777;
+margin-top:7px
+}
+
+.productSection{
+margin-bottom:30px
+}
+
+@keyframes novaFadeIn{
+from{
+opacity:0;
+transform:translateY(12px)
+}
+to{
+opacity:1;
+transform:translateY(0)
+}
+}
+
+#homeSections .productSection,
+#homeSections .banner{
+animation:novaFadeIn .45s ease both
+}
+
+#homeSections .productSection:nth-child(2){
+animation-delay:.08s
+}
+
+#homeSections .productSection:nth-child(3){
+animation-delay:.16s
+}
+
+#homeSections .productSection:nth-child(4){
+animation-delay:.24s
+}
+
+#homeSections .productSection:nth-child(5){
+animation-delay:.32s
+}
+
+#homeSections .productSection:nth-child(6){
+animation-delay:.4s
+}
+
+@media (prefers-reduced-motion: reduce){
+#homeSections .productSection,
+#homeSections .banner{
+animation:none
+}
+}
+
+.categoryMode #homeSections{
+margin-top:4px
+}
+
+.categoryMode .category{
+opacity:.72
+}
+
+.categoryMode .category.active{
+opacity:1
+}
+
+.categoryMode .category.active img{
+border-color:var(--btn)
+}
+
+.categoryProducts{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px
+}
+
+.categoryProducts .product{
+min-width:0;
+width:100%
+}
+
+.empty{
+text-align:center;
+color:#888;
+padding:45px
+}
+
+.page{
+display:none;
+position:fixed;
+inset:0;
+background:var(--bg);
+z-index:60;
+overflow:auto
+}
+
+.page.show{display:block}
+
+.pageInner{
+max-width:1100px;
+margin:auto;
+padding:18px 4% 100px
+}
+
+.pageTop{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:16px
+}
+
+.back{
+width:43px;
+height:43px;
+border-radius:12px;
+background:white;
+border:1px solid #eee
+}
+
+.productPage{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+background:white;
+border-radius:24px;
+padding:20px
+}
+
+.mainImage{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:17px
+}
+
+.thumbs{
+display:flex;
+gap:8px;
+overflow-x:auto;
+margin-top:9px
+}
+
+.thumb{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:9px;
+border:2px solid transparent;
+cursor:pointer
+}
+
+.thumb.active{
+border-color:var(--btn)
+}
+
+.galleryWrap{
+position:relative;
+border-radius:17px;
+overflow:hidden
+}
+
+.galleryWrap .mainImage{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:17px;
+display:block
+}
+
+.galleryNav{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+z-index:7;
+background:#ffffff33;
+color:#fff;
+border:0;
+width:40px;
+height:40px;
+border-radius:50%;
+font-size:17px;
+cursor:pointer;
+backdrop-filter:blur(4px);
+transition:background .3s
+}
+
+.galleryNav:hover{background:#ffffff66}
+
+.galleryNav.prev{right:10px}
+.galleryNav.next{left:10px}
+
+.galleryCounter{
+position:absolute;
+top:12px;
+left:12px;
+z-index:7;
+background:#0008;
+color:#fff;
+font-size:12px;
+padding:5px 10px;
+border-radius:20px
+}
+
+.details h1{
+font-size:29px;
+margin:12px 0
+}
+
+.detailPrice{
+display:flex;
+gap:12px;
+align-items:center;
+margin-bottom:18px
+}
+
+.detailPrice .new{
+font-size:27px
+}
+
+.desc{
+color:#666;
+line-height:1.9;
+margin-bottom:20px
+}
+
+.optionTitle{
+font-weight:bold;
+font-size:14px;
+margin:17px 0 9px
+}
+
+.options{
+display:flex;
+gap:8px;
+flex-wrap:wrap
+}
+
+.option{
+padding:10px 14px;
+background:white;
+border:1px solid #ddd;
+border-radius:9px
+}
+
+.option.selected{
+background:var(--btn);
+color:white;
+border-color:var(--btn)
+}
+
+.quantity{
+display:flex;
+width:max-content;
+border:1px solid #ddd;
+border-radius:10px;
+overflow:hidden;
+margin:18px 0
+}
+
+.quantity button{
+width:43px;
+height:43px;
+background:#f3f3f5
+}
+
+.quantity span{
+width:45px;
+display:grid;
+place-items:center
+}
+
+.add{
+width:100%;
+padding:15px;
+background:var(--btn);
+color:white;
+border-radius:12px;
+font-weight:bold
+}
+
+.add:disabled{
+background:#ccc
+}
+
+.drawer{
+display:none;
+position:fixed;
+inset:0;
+background:#0007;
+z-index:80
+}
+
+.drawer.show{display:block}
+
+.drawerBox{
+position:absolute;
+left:0;
+top:0;
+bottom:0;
+width:min(470px,94%);
+background:white;
+padding:20px;
+overflow:auto
+}
+
+.drawerHead{
+display:flex;
+justify-content:space-between;
+margin-bottom:18px
+}
+
+.close{
+width:40px;
+height:40px;
+border-radius:11px;
+background:#eee
+}
+
+.cartItem{
+display:flex;
+gap:10px;
+border-bottom:1px solid #eee;
+padding:12px 0
+}
+
+.cartItem img{
+width:75px;
+height:75px;
+object-fit:cover;
+border-radius:10px
+}
+
+.cartInfo{flex:1}
+
+.cartInfo h3{
+font-size:14px
+}
+
+.cartControls{
+display:flex;
+gap:7px;
+align-items:center;
+margin-top:8px
+}
+
+.cartControls button{
+width:27px;
+height:27px;
+border-radius:7px;
+background:#eee
+}
+
+.total{
+border-top:1px solid #eee;
+margin-top:18px;
+padding-top:18px;
+display:flex;
+justify-content:space-between;
+font-size:20px;
+font-weight:bold
+}
+
+.checkout{
+width:100%;
+background:var(--btn);
+color:white;
+padding:14px;
+border-radius:11px;
+margin-top:14px
+}
+
+.favGrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px
+}
+
+.favGrid .product{
+min-width:0;
+width:100%
+}
+
+.favGrid .product img{
+height:250px
+}
+
+/* =========================
+   CHECKOUT
+========================= */
+
+.checkoutPage{
+display:none;
+position:fixed;
+inset:0;
+background:var(--bg);
+z-index:100;
+overflow:auto
+}
+
+.checkoutPage.show{
+display:block
+}
+
+.checkoutBox{
+max-width:850px;
+margin:auto;
+padding:20px 4% 100px
+}
+
+.checkoutCard{
+background:white;
+border:1px solid #eee;
+border-radius:20px;
+padding:20px;
+margin-bottom:15px
+}
+
+.checkoutCard h3{
+font-size:18px;
+margin-bottom:15px
+}
+
+.formGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px
+}
+
+.formGroup{
+margin-bottom:12px
+}
+
+.formGroup.full{
+grid-column:1/-1
+}
+
+.formGroup label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:6px
+}
+
+.formGroup input,
+.formGroup textarea,
+.formGroup select{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:11px;
+outline:none;
+background:#fff
+}
+
+.formGroup textarea{
+height:100px;
+resize:vertical
+}
+
+.orderSummaryItem{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #eee;
+font-size:14px
+}
+
+.orderSummaryTotal{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+font-size:20px;
+padding-top:15px
+}
+
+.confirmBtn{
+width:100%;
+padding:16px;
+border-radius:12px;
+background:var(--btn);
+color:white;
+font-weight:bold;
+margin-top:15px
+}
+
+.confirmBtn:disabled{
+background:#aaa
+}
+
+/* =========================
+   SUCCESS
+========================= */
+
+.successPage{
+display:none;
+position:fixed;
+inset:0;
+z-index:120;
+background:var(--bg);
+overflow:auto
+}
+
+.successPage.show{
+display:block
+}
+
+.successBox{
+max-width:650px;
+margin:50px auto;
+padding:20px 4%
+}
+
+.successCard{
+background:white;
+border-radius:24px;
+padding:30px 20px;
+text-align:center;
+box-shadow:0 10px 35px #0001
+}
+
+.successIcon{
+font-size:65px;
+margin-bottom:15px
+}
+
+.orderNumber{
+background:#f5f5f7;
+padding:14px;
+border-radius:12px;
+margin:20px 0;
+font-weight:bold
+}
+
+.invoice{
+text-align:right;
+margin-top:20px
+}
+
+.invoiceRow{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+font-size:14px
+}
+
+.successActions{
+display:flex;
+gap:10px;
+margin-top:20px
+}
+
+.successActions button{
+flex:1;
+padding:14px;
+border-radius:11px;
+font-weight:bold
+}
+
+.continueBtn{
+background:var(--btn);
+color:white
+}
+
+.closeSuccess{
+background:#eee
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+position:fixed;
+bottom:95px;
+left:50%;
+transform:translateX(-50%) translateY(20px);
+background:#17171d;
+color:white;
+padding:13px 20px;
+border-radius:12px;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:200;
+font-size:13px
+}
+
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(0)
+}
+
+.bottom{
+position:fixed;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+width:min(500px,calc(100% - 25px));
+height:66px;
+background:#fffffff2;
+backdrop-filter:blur(15px);
+border:1px solid #e5e5eb;
+box-shadow:0 8px 30px #0002;
+border-radius:20px;
+z-index:40;
+display:flex;
+justify-content:space-around;
+align-items:center
+}
+
+.nav{
+background:none;
+color:#777;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:3px;
+font-size:11px;
+position:relative
+}
+
+.nav b{font-size:21px}
+
+.nav.active{
+color:var(--btn)
+}
+
+@media(max-width:900px){
+
+.categoryProducts{
+grid-template-columns:repeat(2,1fr)
+}
+
+.categoryProducts .product img{
+height:210px
+}
+
+}
+
+@media(max-width:800px){
+
+.banner{
+height:260px
+}
+
+.overlay h1{
+font-size:27px
+}
+
+.product{
+min-width:175px;
+width:175px
+}
+
+.product img{
+height:185px
+}
+
+.productPage{
+grid-template-columns:1fr;
+padding:12px
+}
+
+.mainImage{
+height:330px
+}
+
+.details h1{
+font-size:24px
+}
+
+.favGrid{
+grid-template-columns:repeat(2,1fr)
+}
+
+.favGrid .product img{
+height:210px
+}
+
+.formGrid{
+grid-template-columns:1fr
+}
+
+.formGroup.full{
+grid-column:auto
+}
+
+.checkoutBox{
+padding-top:10px
+}
+
+.successBox{
+margin:20px auto
+}
+
+}
+
+/* =====================================================
+   STORE MAINTENANCE
+===================================================== */
+
+#maintenancePage{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#f7f7f9;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    text-align:center;
+}
+
+#maintenancePage.show{
+    display:flex;
+}
+
+.maintenanceCard{
+    width:100%;
+    max-width:460px;
+    background:white;
+    border-radius:24px;
+    padding:35px 25px;
+    box-shadow:0 12px 35px #0001;
+}
+
+.maintenanceIcon{
+    font-size:55px;
+    margin-bottom:18px;
+}
+
+.maintenanceCard h1{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.maintenanceCard p{
+    color:#777;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* AUTH / ACCOUNT */
+#authPage{display:none;position:fixed;inset:0;z-index:10000;background:var(--bg);overflow:auto;padding:24px}
+#authPage.show{display:block}
+.authBox{max-width:520px;margin:30px auto}
+.authCard{background:#fff;border:1px solid #eee;border-radius:24px;padding:28px 22px;box-shadow:0 10px 35px #0001}
+.authCard h1{font-size:24px;margin-bottom:6px;text-align:center}
+.authCard p.authSub{color:#777;text-align:center;margin-bottom:20px;font-size:14px;line-height:1.8}
+.authTabs{display:flex;gap:8px;margin-bottom:18px}
+.authTabs button{flex:1;padding:12px;border-radius:11px;background:#f3f3f6;font-weight:bold}
+.authTabs button.active{background:var(--btn);color:#fff}
+.authGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.authGrid .full{grid-column:1/-1}
+.authGroup{display:flex;flex-direction:column;gap:6px}
+.authGroup label{font-size:13px;font-weight:bold}
+.authGroup input,.authGroup select,.authGroup textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;background:#fff;outline:none}
+.authGroup textarea{min-height:90px;resize:vertical}
+.authAction{width:100%;padding:15px;border-radius:12px;background:var(--btn);color:#fff;font-weight:bold;margin-top:16px}
+.authAction:disabled{background:#aaa}
+.authMsg{margin-top:12px;padding:12px;border-radius:10px;font-size:13px;line-height:1.8;display:none}
+.authMsg.show{display:block}
+.authMsg.err{background:#fff0f0;color:#c62828}
+.authMsg.ok{background:#eafaf0;color:#168a4a}
+.authMsg.wait{background:#fff8e6;color:#8a5a00}
+#pendingPage{display:none;position:fixed;inset:0;z-index:10001;background:var(--bg);align-items:center;justify-content:center;padding:24px;text-align:center}
+#pendingPage.show{display:flex}
+.pendingCard{width:100%;max-width:480px;background:#fff;border-radius:24px;padding:34px 24px;box-shadow:0 12px 35px #0001}
+.pendingIcon{font-size:58px;margin-bottom:14px}
+.pendingCard h2{margin-bottom:10px}
+.pendingCard p{color:#666;line-height:1.9;font-size:14px}
+.pendingCard .smallBtn{margin-top:18px;background:#f1f1f5;padding:12px 16px;border-radius:11px;font-weight:bold}
+.accountInfo{background:#f7f7fa;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.9;font-size:14px}
+.orderCard{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px;margin-bottom:12px}
+.orderCardTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.orderCard .muted{color:#777;font-size:12px}
+.orderCard .items{margin-top:10px;display:grid;gap:8px}
+.orderCard .item{display:flex;justify-content:space-between;gap:10px;background:#f7f7fa;padding:10px;border-radius:10px;font-size:13px}
+.orderCard .orderActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.orderCard .orderActions button{padding:9px 12px;border-radius:9px;font-weight:bold}
+.btnEdit{background:#eef0ff;color:#4a3dc2}
+.btnDel{background:#fff0f0;color:#c62828}
+.btnDisabled{background:#eee;color:#999;cursor:not-allowed}
+.notice12{background:#fff8e6;border:1px solid #ffe0a3;color:#7a5600;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.8;margin-bottom:14px}
+@media(max-width:700px){.authGrid{grid-template-columns:1fr}.authGrid .full{grid-column:auto}}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     MAINTENANCE PAGE
+===================================================== -->
+
+<div id="maintenancePage">
+    <div class="maintenanceCard">
+        <div class="maintenanceIcon">🔧</div>
+        <h1>المتجر متوقف حالياً بسبب الصيانة</h1>
+        <p>نعتذر عن الإزعاج، يرجى المحاولة لاحقاً.</p>
+    </div>
+</div>
+
+
+<header class="header">
+<div class="headerInner">
+
+<div class="brand">
+
+<img class="logo" id="logo">
+
+<div>
+<h2 id="storeName">NOVA STORE</h2>
+<small id="subtitle"></small>
+</div>
+
+</div>
+
+<div class="headerBtns">
+
+<button class="headerBtn" onclick="openAccountPage()" title="حسابي">
+👤
+</button>
+
+<button class="headerBtn" onclick="openFavorites()">
+❤️
+<span class="badge" id="favCount">0</span>
+</button>
+
+<button class="headerBtn" onclick="openCart()">
+🛒
+<span class="badge" id="cartCount">0</span>
+</button>
+
+</div>
+
+</div>
+</header>
+
+
+<main class="container" id="home">
+
+<div class="banner" id="topBanner">
+<div id="bannerContent"></div>
+</div>
+
+<div class="search">
+<span>🔍</span>
+<input
+id="searchInput"
+placeholder="ابحث عن منتج..."
+oninput="search(this.value)"
+>
+</div>
+
+<div class="sectionHead">
+<h2>الأقسام</h2>
+<span>اختر القسم</span>
+</div>
+
+<div class="categories" id="categories"></div>
+
+<div id="homeSections"></div>
+
+</main>
+
+
+<!-- PRODUCT PAGE -->
+
+<div class="page" id="productPage">
+
+<div class="pageInner">
+
+<div class="pageTop">
+
+<h2>تفاصيل المنتج</h2>
+
+<button
+class="back"
+onclick="closeProduct()"
+>
+←
+</button>
+
+</div>
+
+<div class="productPage">
+
+<div>
+
+<div class="galleryWrap">
+
+<img id="mainImage" class="mainImage">
+
+<span class="galleryCounter" id="galleryCounter"></span>
+
+</div>
+
+<div id="thumbs" class="thumbs"></div>
+
+</div>
+
+<div class="details">
+
+<button
+class="heart"
+style="position:static"
+id="bigHeart"
+onclick="toggleFavorite(current ? current.id : '')"
+>
+♡
+</button>
+
+<h1 id="productName"></h1>
+
+<div class="detailPrice">
+
+<span class="new" id="productPrice"></span>
+
+<span class="old" id="productOld"></span>
+
+</div>
+
+<p class="desc" id="description"></p>
+
+<div id="optionsArea"></div>
+
+<div class="optionTitle">
+الكمية
+</div>
+
+<div class="quantity">
+
+<button onclick="changeQty(-1)">
+−
+</button>
+
+<span id="qty">
+1
+</span>
+
+<button onclick="changeQty(1)">
++
+</button>
+
+</div>
+
+<button
+class="add"
+id="addBtn"
+onclick="addCart()"
+>
+أضف إلى السلة 🛒
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- FAVORITES -->
+
+<div class="page" id="favoritesPage">
+
+<div class="pageInner">
+
+<div class="pageTop">
+
+<h2>❤️ المفضلة</h2>
+
+<button
+class="back"
+onclick="closeFavorites()"
+>
+×
+</button>
+
+</div>
+
+<div
+class="favGrid"
+id="favoritesList"
+></div>
+
+</div>
+</div>
+
+
+<!-- CART -->
+
+<div class="drawer" id="cartDrawer">
+
+<div class="drawerBox">
+
+<div class="drawerHead">
+
+<h2>🛒 السلة</h2>
+
+<button
+class="close"
+onclick="closeCart()"
+>
+×
+</button>
+
+</div>
+
+<div id="cartItems"></div>
+
+<div id="lastOrderBox"></div>
+
+<div class="total">
+
+<span>الإجمالي</span>
+
+<span id="total">0</span>
+
+</div>
+
+<button
+class="checkout"
+onclick="checkout()"
+>
+متابعة الطلب
+</button>
+
+</div>
+</div>
+
+
+<!-- CHECKOUT -->
+
+<div class="checkoutPage" id="checkoutPage">
+
+<div class="checkoutBox">
+
+<div class="pageTop">
+
+<h2>📦 إتمام الطلب</h2>
+
+<button
+class="back"
+onclick="closeCheckout()"
+>
+×
+</button>
+
+</div>
+
+
+<div class="checkoutCard">
+<h3>تأكيد بيانات الطلب</h3>
+<p style="color:#666;font-size:14px;line-height:1.9;margin-bottom:10px">سيتم إرسال الطلب باستخدام بيانات حسابك المسجلة. يمكنك مراجعة معلوماتك من صفحة <b>حسابي</b>.</p>
+<div class="accountInfo" id="checkoutAccountInfo"></div>
+</div>
+<div class="checkoutCard">
+
+<h3>
+🛒 ملخص الطلب
+</h3>
+
+<div id="checkoutItems"></div>
+
+<div class="orderSummaryTotal">
+
+<span>
+الإجمالي
+</span>
+
+<span id="checkoutTotal">
+0
+</span>
+
+</div>
+
+<button
+class="confirmBtn"
+onclick="confirmOrder()"
+>
+تأكيد الطلب
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SUCCESS -->
+
+<div class="successPage" id="successPage">
+
+<div class="successBox">
+
+<div class="successCard">
+
+<div class="successIcon">
+✅
+</div>
+
+<h2>
+تم إرسال طلبك بنجاح
+</h2>
+
+<p style="color:#777;margin-top:10px">
+شكراً لطلبك من متجرنا
+</p>
+
+<div class="orderNumber">
+
+رقم الطلب:
+<span id="successOrderNumber"></span>
+
+</div>
+
+<div class="notice12" style="margin:16px 0;text-align:right">يمكنك حذف أو تعديل الطلب خلال 12 ساعة من وقت إرساله.</div>
+
+<div class="invoice">
+
+<div class="invoiceRow">
+
+<span>
+اسم العميل
+</span>
+
+<b id="invoiceName"></b>
+
+</div>
+
+<div class="invoiceRow">
+
+<span>
+رقم الهاتف
+</span>
+
+<b id="invoicePhone"></b>
+
+</div>
+
+<div class="invoiceRow">
+
+<span>
+المحافظة
+</span>
+
+<b id="invoiceCity"></b>
+
+</div>
+
+<div class="invoiceRow">
+
+<span>
+المنطقة
+</span>
+
+<b id="invoiceArea"></b>
+
+</div>
+
+<div class="invoiceRow">
+
+<span>
+العنوان
+</span>
+
+<b id="invoiceAddress"></b>
+
+</div>
+
+<div class="invoiceRow">
+
+<span>
+الإجمالي
+</span>
+
+<b id="invoiceTotal"></b>
+
+</div>
+
+</div>
+
+<div class="successActions">
+
+<button
+class="continueBtn"
+onclick="finishOrder()"
+>
+متابعة التسوق
+</button>
+
+<button
+class="closeSuccess"
+onclick="closeSuccess()"
+>
+إغلاق
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- AUTH PAGE -->
+<div id="authPage">
+  <div class="authBox">
+    <div class="authCard">
+      <h1>حساب العميل</h1>
+      <p class="authSub">سجل دخولك أو أنشئ حساب جديد لتتمكن من الطلب من المتجر</p>
+      <div class="authTabs">
+        <button id="authTabLogin" class="active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button id="authTabRegister" onclick="switchAuthTab('register')">حساب جديد</button>
+      </div>
+
+      <div id="authLoginForm">
+        <div class="authGrid">
+          <div class="authGroup full">
+            <label>رقم الهاتف *</label>
+            <input id="loginPhone" type="tel" placeholder="09xxxxxxxx">
+          </div>
+          <div class="authGroup full">
+            <label>كلمة المرور *</label>
+            <input id="loginPassword" type="password" placeholder="كلمة المرور">
+          </div>
+        </div>
+        <button class="authAction" id="loginBtn" onclick="customerLogin()">تسجيل الدخول</button>
+      </div>
+
+      <div id="authRegisterForm" style="display:none">
+        <div class="authGrid">
+          <div class="authGroup">
+            <label>الاسم الكامل *</label>
+            <input id="regName" type="text" placeholder="اكتب اسمك الكامل">
+          </div>
+          <div class="authGroup">
+            <label>رقم الهاتف *</label>
+            <input id="regPhone" type="tel" placeholder="09xxxxxxxx">
+          </div>
+          <div class="authGroup">
+            <label>كلمة المرور *</label>
+            <input id="regPassword" type="password" placeholder="اختر كلمة مرور">
+          </div>
+          <div class="authGroup">
+            <label>المحافظة *</label>
+            <select id="regCity"><option value="">اختر المحافظة</option></select>
+          </div>
+          <div class="authGroup">
+            <label>المنطقة *</label>
+            <input id="regArea" type="text" placeholder="المنطقة">
+          </div>
+          <div class="authGroup full">
+            <label>العنوان بالتفصيل *</label>
+            <input id="regAddress" type="text" placeholder="الشارع - البناء - الطابق - رقم المنزل">
+          </div>
+          <div class="authGroup full">
+            <label>ملاحظات إضافية</label>
+            <textarea id="regNotes" placeholder="ملاحظات (اختياري)"></textarea>
+          </div>
+        </div>
+        <button class="authAction" id="registerBtn" onclick="customerRegister()">إنشاء الحساب</button>
+      </div>
+
+      <div id="authMsg" class="authMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PENDING APPROVAL PAGE -->
+<div id="pendingPage">
+  <div class="pendingCard">
+    <div class="pendingIcon">⏳</div>
+    <h2>حسابك بانتظار التأكيد</h2>
+    <p>تم استلام بياناتك بنجاح. سيتم تفعيل حسابك من لوحة الإدارة قريباً، وبعد التأكيد ستتمكن من تصفح المتجر وإرسال الطلبات.</p>
+    <button class="smallBtn" onclick="customerLogout()">تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- ACCOUNT / MY ORDERS PAGE -->
+<div class="page" id="accountPage">
+  <div class="pageInner">
+    <div class="pageTop">
+      <h2>👤 حسابي</h2>
+      <button class="back" onclick="closeAccountPage()">×</button>
+    </div>
+    <div class="checkoutCard">
+      <h3>معلومات الحساب</h3>
+      <div class="accountInfo" id="accountInfoBox"></div>
+      <button class="secondary" onclick="customerLogout()">تسجيل خروج</button>
+    </div>
+    <div class="checkoutCard">
+      <h3>طلباتي وفواتيري</h3>
+      <div class="notice12">يمكنك حذف أو تعديل الطلب خلال 12 ساعة من وقت إرساله.</div>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT ORDER PAGE -->
+<div class="checkoutPage" id="editOrderPage">
+  <div class="checkoutBox">
+    <div class="pageTop">
+      <h2>تعديل الطلب</h2>
+      <button class="back" onclick="closeEditOrder()">×</button>
+    </div>
+    <div class="checkoutCard">
+      <h3>عناصر الطلب</h3>
+      <div id="editOrderItems"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <select id="editAddProductSelect" style="flex:1;min-width:180px;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff"></select>
+        <button class="secondary" onclick="addEditProduct()">+ إضافة منتج</button>
+      </div>
+      <div class="orderSummaryTotal">
+        <span>الإجمالي</span>
+        <span id="editOrderTotal">0</span>
+      </div>
+      <button class="confirmBtn" id="saveEditOrderBtn" onclick="saveEditedOrder()">حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom">
+
+<button
+class="nav active"
+onclick="home()"
+>
+<b>⌂</b>
+الرئيسية
+</button>
+
+<button
+class="nav"
+onclick="openFavorites()"
+>
+<b>♡</b>
+المفضلة
+</button>
+
+<button
+class="nav"
+onclick="openCart()"
+>
+<b>🛒</b>
+السلة
+</button>
+
+<button
+class="nav"
+onclick="openAccountPage()"
+>
+<b>👤</b>
+حسابي
+</button>
+
+</nav>
+
+
+<div class="toast" id="toast">
+تمت العملية بنجاح
+</div>
+
+<script>
+
+/* =====================================================
+   NOVA STORE + SUPABASE
+   SINGLE STORE VERSION
+===================================================== */
+
+const SUPABASE_URL =
+"https://virjpqbulpzbbpwnubzt.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_r4Wyt0byx9-gcuBfPoyKwA_E0SAbVCx";
+
+if(SUPABASE_URL.indexOf("YOUR-PROJECT-REF") !== -1){
+    document.addEventListener("DOMContentLoaded", function(){
+        document.body.innerHTML =
+            '<div style="min-height:100vh;display:grid;place-items:center;font-family:Arial,sans-serif;direction:rtl">' +
+            '<div style="text-align:center;padding:30px;max-width:420px"><h2>⚠️ ناقص رابط Supabase</h2>' +
+            '<p style="color:#777;line-height:1.9">افتح ملف store.html وضع رابط المشروع (Project URL) مكان YOUR-PROJECT-REF في أول السكربت.</p></div></div>';
+    });
+    throw new Error("SUPABASE_URL NOT SET");
+}
+
+
+/* =====================================================
+   STORE CACHE (localStorage)
+   يعرض محتوى المتجر فوراً للزائر المتكرر بدل انتظار
+   الشبكة، ثم يحدّث الخلفية بالبيانات الجديدة.
+   المفتاح خاص بكل متجر.
+===================================================== */
+
+const STORE_CACHE_KEY =
+    "nova_store_main";
+
+const STORE_CACHE_TTL =
+    24 * 60 * 60 * 1000; // 24 ساعة
+
+
+function readStoreCache(){
+
+    try{
+
+        const raw =
+            localStorage.getItem(
+                STORE_CACHE_KEY
+            );
+
+        if(!raw)
+            return null;
+
+        const parsed =
+            JSON.parse(raw);
+
+        if(
+            !parsed ||
+            !parsed.savedAt ||
+            !parsed.data
+        )
+            return null;
+
+        const age =
+            Date.now() -
+            Number(parsed.savedAt || 0);
+
+        if(age > STORE_CACHE_TTL)
+            return null;
+
+        return parsed.data;
+
+    }catch(e){
+
+        return null;
+
+    }
+
+}
+
+
+function writeStoreCache(){
+
+    try{
+
+        localStorage.setItem(
+            STORE_CACHE_KEY,
+            JSON.stringify({
+                savedAt:
+                    Date.now(),
+
+                data: {
+                    store:
+                        data.store,
+
+                    settings:
+                        data.settings,
+
+                    banners:
+                        data.banners,
+
+                    categories:
+                        data.categories,
+
+                    products:
+                        data.products,
+
+                    pageSections:
+                        data.pageSections,
+
+                    sections:
+                        data.sections,
+
+                    sectionProducts:
+                        data.sectionProducts
+                }
+            })
+        );
+
+    }catch(e){
+
+        /* localStorage ممتلئ أو معطّل — نتجاهل */
+    }
+
+}
+
+
+/* =====================================================
+   SUPABASE REQUEST
+===================================================== */
+
+async function supabaseRequest(
+    table,
+    options = {}
+){
+
+    const {
+        method = "GET",
+        query = "",
+        body = null,
+        prefer = null
+    } = options;
+
+
+    const headers = {
+
+        "apikey":
+            SUPABASE_KEY,
+
+        "Authorization":
+            "Bearer " + SUPABASE_KEY,
+
+        "Content-Type":
+            "application/json"
+
+    };
+
+
+    if(method !== "GET"){
+
+        headers["Prefer"] =
+            prefer ||
+            "return=representation";
+
+    }
+
+
+    const response =
+        await fetch(
+
+            SUPABASE_URL +
+            "/rest/v1/" +
+            table +
+            query,
+
+            {
+                method,
+                headers,
+
+                body:
+                    body === null
+                    ? undefined
+                    : JSON.stringify(body)
+            }
+
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let result = null;
+
+
+    try{
+
+        result =
+            text
+            ? JSON.parse(text)
+            : null;
+
+    }catch(e){
+
+        result = text;
+
+    }
+
+
+    if(!response.ok){
+
+        console.error(
+            "SUPABASE ERROR:",
+            table,
+            response.status,
+            result
+        );
+
+
+        throw new Error(
+
+            typeof result === "object"
+
+            ?
+
+            (
+                result?.message ||
+                result?.details ||
+                result?.hint ||
+                "Supabase error"
+            )
+
+            :
+
+            String(result)
+
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let data = {
+
+    store: null,
+
+    settings: {},
+
+    banners: [],
+
+    categories: [],
+
+    products: [],
+
+    pageSections: []
+
+};
+
+
+/* =====================================================
+   DOM
+===================================================== */
+
+const favoritesListEl =
+    document.getElementById(
+        "favoritesList"
+    );
+
+const categoriesEl =
+    document.getElementById(
+        "categories"
+    );
+
+const homeSectionsEl =
+    document.getElementById(
+        "homeSections"
+    );
+
+const bannerContentEl =
+    document.getElementById(
+        "bannerContent"
+    );
+
+let galleryIndex = 0;
+
+const productPageEl =
+    document.getElementById(
+        "productPage"
+    );
+
+const favoritesPageEl =
+    document.getElementById(
+        "favoritesPage"
+    );
+
+const cartDrawerEl =
+    document.getElementById(
+        "cartDrawer"
+    );
+
+const favCountEl =
+    document.getElementById(
+        "favCount"
+    );
+
+const cartCountEl =
+    document.getElementById(
+        "cartCount"
+    );
+
+const checkoutPageEl =
+    document.getElementById(
+        "checkoutPage"
+    );
+
+const successPageEl =
+    document.getElementById(
+        "successPage"
+    );
+
+
+/* =====================================================
+   FAVORITES
+   منفصلة لكل متجر
+===================================================== */
+
+let favoriteIds = [];
+
+
+function favoritesKey(){
+
+    return (
+        "novaFavorites"
+    );
+
+}
+
+
+function loadFavorites(){
+
+    try{
+
+        const raw =
+            localStorage.getItem(
+                favoritesKey()
+            );
+
+
+        if(!raw){
+
+            favoriteIds = [];
+
+            return;
+
+        }
+
+
+        const parsed =
+            JSON.parse(raw);
+
+
+        favoriteIds =
+            Array.isArray(parsed)
+
+            ?
+
+            [
+                ...new Set(
+                    parsed
+                    .map(
+                        x => String(x)
+                    )
+                    .filter(Boolean)
+                )
+            ]
+
+            :
+
+            [];
+
+    }catch(error){
+
+        favoriteIds = [];
+
+    }
+
+}
+
+
+function saveFavorites(){
+
+    localStorage.setItem(
+
+        favoritesKey(),
+
+        JSON.stringify(
+            favoriteIds
+        )
+
+    );
+
+}
+
+
+function isFavorite(id){
+
+    const wanted =
+        String(id);
+
+
+    return favoriteIds.some(
+
+        x =>
+            String(x) ===
+            wanted
+
+    );
+
+}
+
+
+function cleanFavorites(){
+
+    const validIds =
+        new Set(
+
+            (data.products || [])
+            .map(
+                p =>
+                    String(p.id)
+            )
+
+        );
+
+
+    favoriteIds =
+        [
+            ...new Set(
+
+                favoriteIds
+
+                .map(
+                    x =>
+                        String(x)
+                )
+
+                .filter(
+                    id =>
+                        validIds.has(id)
+                )
+
+            )
+        ];
+
+
+    saveFavorites();
+
+}
+
+
+/* =====================================================
+   CUSTOMER ACCOUNT
+===================================================== */
+const ACCOUNT_KEY = "nova_customer_account";
+let customerAccount = null;
+let myOrdersCache = [];
+let editingOrder = null;
+let editingOrderItems = [];
+
+function loadCustomerAccount(){
+    try{ const raw = localStorage.getItem(ACCOUNT_KEY); customerAccount = raw ? JSON.parse(raw) : null; }
+    catch(e){ customerAccount = null; }
+}
+function saveCustomerAccount(){
+    try{
+        if(customerAccount) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(customerAccount));
+        else localStorage.removeItem(ACCOUNT_KEY);
+    }catch(e){}
+}
+function isApproved(){ return !!(customerAccount && customerAccount.status === "approved"); }
+function isPending(){ return !!(customerAccount && customerAccount.status === "pending"); }
+function showAuthPage(){ document.getElementById("authPage").classList.add("show"); document.getElementById("pendingPage").classList.remove("show"); populateRegCities(); }
+function hideAuthPage(){ document.getElementById("authPage").classList.remove("show"); }
+function showPendingPage(){ document.getElementById("pendingPage").classList.add("show"); hideAuthPage(); }
+function hidePendingPage(){ document.getElementById("pendingPage").classList.remove("show"); }
+function switchAuthTab(tab){
+    const login = tab === "login";
+    document.getElementById("authTabLogin").classList.toggle("active", login);
+    document.getElementById("authTabRegister").classList.toggle("active", !login);
+    document.getElementById("authLoginForm").style.display = login ? "block" : "none";
+    document.getElementById("authRegisterForm").style.display = login ? "none" : "block";
+    setAuthMsg("");
+}
+function setAuthMsg(msg, type){
+    const el = document.getElementById("authMsg");
+    if(!el) return;
+    el.textContent = msg || "";
+    el.className = "authMsg" + (msg ? " show " + (type||"") : "");
+}
+function populateRegCities(){
+    const sel = document.getElementById("regCity");
+    if(!sel) return;
+    const govs = (data.settings.governorates && data.settings.governorates.length) ? data.settings.governorates : FALLBACK_GOVERNORATES;
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">اختر المحافظة</option>' + govs.map(function(g){ return '<option'+(g===prev?' selected':'')+'>'+esc(g)+'</option>'; }).join("");
+}
+async function customerRegister(){
+    const name = document.getElementById("regName").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const city = document.getElementById("regCity").value.trim();
+    const area = document.getElementById("regArea").value.trim();
+    const address = document.getElementById("regAddress").value.trim();
+    const notes = document.getElementById("regNotes").value.trim();
+    if(!name||!phone||!password||!city||!area||!address){ setAuthMsg("يرجى تعبئة جميع الحقول المطلوبة","err"); return; }
+    if(password.length < 4){ setAuthMsg("كلمة المرور يجب أن تكون 4 أحرف على الأقل","err"); return; }
+    const btn = document.getElementById("registerBtn");
+    btn.disabled = true; btn.textContent = "جاري إنشاء الحساب...";
+    try{
+        let existing = [];
+        try{ existing = await supabaseRequest("customer_accounts",{query:"?select=id,phone&phone=eq."+encodeURIComponent(phone)+"&limit=1"}); }catch(e){ existing=[]; }
+        if(existing && existing.length){ setAuthMsg("رقم الهاتف مسجل بالفعل. يرجى تسجيل الدخول.","err"); return; }
+        const payload = { name:name, phone:phone, password:password, city:city, area:area, address:address, notes:notes, status:"pending", created_at:new Date().toISOString() };
+        let created = null;
+        try{
+            const res = await supabaseRequest("customer_accounts",{method:"POST", body:[payload], prefer:"return=representation"});
+            created = Array.isArray(res) ? res[0] : res;
+        }catch(e){ created = Object.assign({}, payload, {id:"local_"+Date.now()}); setAuthMsg("تم إنشاء الحساب محلياً. لتفعيل الموافقة من الإدارة أنشئ جدول customer_accounts في Supabase.","wait"); }
+        customerAccount = { id:created.id, name:name, phone:phone, password:password, city:city, area:area, address:address, notes:notes, status: created.status || "pending" };
+        saveCustomerAccount();
+        hideAuthPage(); showPendingPage();
+    }catch(err){ setAuthMsg("حدث خطأ: " + (err.message||""),"err"); }
+    finally{ btn.disabled=false; btn.textContent="إنشاء الحساب"; }
+}
+async function customerLogin(){
+    const phone = document.getElementById("loginPhone").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    if(!phone||!password){ setAuthMsg("أدخل رقم الهاتف وكلمة المرور","err"); return; }
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true; btn.textContent = "جاري الدخول...";
+    try{
+        let rows = [];
+        try{ rows = await supabaseRequest("customer_accounts",{query:"?select=*&phone=eq."+encodeURIComponent(phone)+"&password=eq."+encodeURIComponent(password)+"&limit=1"}); }
+        catch(e){ loadCustomerAccount(); rows = (customerAccount && customerAccount.phone===phone && customerAccount.password===password) ? [customerAccount] : []; }
+        if(!rows.length){ setAuthMsg("بيانات الدخول غير صحيحة","err"); return; }
+        const a = rows[0];
+        customerAccount = { id:a.id, name:a.name||"", phone:a.phone||"", password:a.password||"", city:a.city||"", area:a.area||"", address:a.address||"", notes:a.notes||"", status:a.status||"pending" };
+        saveCustomerAccount();
+        hideAuthPage();
+        if(isApproved()){ hidePendingPage(); renderStore(); } else { showPendingPage(); }
+    }catch(err){ setAuthMsg("تعذر تسجيل الدخول: " + (err.message||""),"err"); }
+    finally{ btn.disabled=false; btn.textContent="تسجيل الدخول"; }
+}
+function customerLogout(){ customerAccount=null; saveCustomerAccount(); hidePendingPage(); closeAccountPage(); closeEditOrder(); showAuthPage(); }
+async function refreshCustomerAccount(){
+    if(!customerAccount || !customerAccount.id || String(customerAccount.id).startsWith("local_")) return;
+    try{
+        const rows = await supabaseRequest("customer_accounts",{query:"?select=*&id=eq."+encodeURIComponent(customerAccount.id)+"&limit=1"});
+        if(rows && rows.length){ customerAccount = Object.assign({}, customerAccount, rows[0], {status: rows[0].status || customerAccount.status}); saveCustomerAccount(); }
+    }catch(e){}
+}
+function requireCustomerApproved(){
+    loadCustomerAccount();
+    if(!customerAccount){ showAuthPage(); return false; }
+    if(isPending()){ showPendingPage(); return false; }
+    if(isApproved()){ hideAuthPage(); hidePendingPage(); return true; }
+    showAuthPage(); return false;
+}
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart = [];
+
+
+function cartKey(){
+
+    return (
+        "novaCart"
+    );
+
+}
+
+
+try{
+
+    const raw =
+        localStorage.getItem(
+            cartKey()
+        );
+
+
+    const parsed =
+        raw
+        ? JSON.parse(raw)
+        : [];
+
+
+    cart =
+        Array.isArray(parsed)
+        ? parsed
+        : [];
+
+}catch(e){
+
+    cart = [];
+
+}
+
+
+let current = null;
+
+let qty = 1;
+
+let selected = {};
+
+
+/* =====================================================
+   NORMALIZE PRODUCT
+===================================================== */
+
+function normalizeProduct(product){
+
+    if(!product)
+        return null;
+
+
+    let images = [];
+
+
+    if(Array.isArray(product.images)){
+
+        images =
+            product.images
+            .filter(Boolean);
+
+    }
+
+
+    let options = [];
+
+
+    if(Array.isArray(product.options)){
+
+        options =
+            product.options;
+
+    }
+
+
+    return {
+
+        ...product,
+
+        id:
+            String(product.id),
+
+        name:
+            product.name || "",
+
+        price:
+            Number(
+                product.price || 0
+            ),
+
+        oldPrice:
+            Number(
+                product.old_price || 0
+            ),
+
+        stock:
+            Number(
+                product.stock || 0
+            ),
+
+        images,
+
+        description:
+            product.description || "",
+
+        options,
+
+        category:
+            product.category_id
+            ?
+            String(
+                product.category_id
+            )
+            :
+            "",
+
+        active:
+            product.active !== false,
+
+        offers:
+            product.offers === true,
+
+        best:
+            product.best === true,
+
+        newest:
+            product.newest === true
+
+    };
+
+}
+
+
+/* =====================================================
+   LOAD STORE
+===================================================== */
+
+async function loadStore(){
+
+    try{
+
+        /* =================================================
+           COLLECT ALL DATA IN PARALLEL (تجميع ثلاثي متوازي)
+           
+        ================================================= */
+
+        data.store = {
+            id: "main",
+            name: "NOVA STORE",
+            subtitle: "",
+            logo: "",
+            bg: "#f7f7f9",
+            button_color: "#6d4aff"
+        };
+
+        const settings =
+            await supabaseRequest(
+                "store_settings",
+                {
+                    query:
+                        "?select=*&limit=1"
+                }
+            );
+
+
+        /* =================================================
+           2 - SETTINGS
+        ================================================= */
+
+
+
+        if(settings.length){
+
+            const s =
+                settings[0];
+
+            data.settings = {
+
+                name:
+                    s.store_name ||
+                    data.store.name ||
+                    "NOVA STORE",
+
+                subtitle:
+                    s.subtitle || "",
+
+                logo:
+                    s.logo || "",
+
+                bg:
+                    s.bg ||
+                    "#f7f7f9",
+
+                button:
+                    s.button_color ||
+                    "#6d4aff",
+
+                paymentMethods:
+                    Array.isArray(s.payment_methods)
+                        ? s.payment_methods
+                        : [],
+
+                governorates:
+                    Array.isArray(s.governorates)
+                        ? s.governorates
+                        : []
+
+            };
+
+        }else{
+
+            data.settings = {
+
+                name:
+                    data.store.name ||
+                    "NOVA STORE",
+
+                subtitle:
+                    data.store.subtitle ||
+                    "",
+
+                logo:
+                    data.store.logo ||
+                    "",
+
+                bg:
+                    data.store.bg ||
+                    "#f7f7f9",
+
+                button:
+                    data.store.button_color ||
+                    "#6d4aff",
+
+                paymentMethods:
+                    [],
+
+                governorates:
+                    []
+
+            };
+
+        }
+
+
+/* =================================================
+   3-6 — BANNERS + CATEGORIES + PRODUCTS + SECTIONS
+   المصدر الأساسي: Supabase (بيانات طازجة تظهر فورًا)
+   احتياطي: حزمة CDN — لا ننتظرها إلا إذا فشل Supabase
+   ================================================= */
+
+let banners = [];
+let categories = [];
+let products = [];
+let sections = [];
+let sectionProducts = [];
+
+let fromCDN = false;
+let cdnResult = null;
+
+
+function useCDNBundle(){
+
+    if(!cdnResult)
+        return false;
+
+    banners =
+        cdnResult.banners;
+    categories =
+        cdnResult.categories;
+    products =
+        cdnResult.products;
+    sections =
+        cdnResult.sections;
+    sectionProducts =
+        Array.isArray(cdnResult.sectionProducts)
+        ? cdnResult.sectionProducts
+        : [];
+
+    fromCDN = true;
+
+    return true;
+
+}
+
+
+try{
+
+    [banners, categories, products, sections] =
+        await Promise.all([
+
+            supabaseRequest("banners",{
+                query:
+                    "?select=*" +
+                    "" +
+                    "&active=eq.true" +
+                    "&order=position.asc"
+            }),
+
+            supabaseRequest("categories",{
+                query:
+                    "?select=*" +
+                    "" +
+                    "&active=eq.true" +
+                    "&order=position.asc"
+            }),
+
+            supabaseRequest("products",{
+                query:
+                    "?select=*" +
+                    "" +
+                    "&active=eq.true" +
+                    "&order=created_at.desc"
+            }),
+
+            supabaseRequest("page_sections",{
+                query:
+                    "?select=*" +
+                    "" +
+                    "&active=eq.true" +
+                    "&order=position.asc"
+            })
+
+        ]);
+
+}catch(e){
+
+    /* إذا فشل Supabase ننتظر حزمة CDN كاحتياط */
+
+    cdnResult = null;
+
+    if(!useCDNBundle())
+        throw e;
+
+}
+
+data.banners   = banners   || [];
+data.categories = categories || [];
+
+data.products  =
+    (products || [])
+    .map(normalizeProduct)
+    .filter(Boolean);
+
+
+/* =================================================
+   7 — SECTION PRODUCTS
+   يعتمد على IDs الأقسام (يتطلب sections أولاً)
+================================================= */
+
+const sectionIds =
+    (sections || []).map(s => String(s.id));
+
+if(sectionIds.length){
+
+    try{
+
+        sectionProducts =
+            await supabaseRequest(
+                "page_section_products",
+                {
+                    query:
+                        "?select=*" +
+                        "&section_id=in.(" +
+                        encodeURIComponent(sectionIds.join(",")) +
+                        ")" +
+                        "&order=position.asc"
+                }
+            );
+
+    }catch(e){
+
+        /* احتياط: نحتفظ ببيانات CDN إن فشلت القاعدة */
+
+        throw e;
+
+    }
+
+}
+
+data.pageSections =
+    (sections || [])
+
+    .map(
+
+        section => {
+
+            const links =
+
+                (sectionProducts || [])
+
+                .filter(
+
+                    x =>
+
+                        String(
+                            x.section_id
+                        ) ===
+
+                        String(
+                            section.id
+                        )
+
+                )
+
+                .sort(
+
+                    (a,b) =>
+
+                        Number(
+                            a.position || 0
+                        )
+
+                        -
+
+                        Number(
+                            b.position || 0
+                        )
+
+                );
+
+            const ids =
+
+                links.map(
+
+                    x =>
+                        String(
+                            x.product_id
+                        )
+
+                );
+
+            return {
+
+                id:
+                    String(
+                        section.id
+                    ),
+
+                title:
+                    section.title ||
+                    "",
+
+                subtitle:
+                    section.subtitle ||
+                    "",
+
+                icon:
+                    section.icon ||
+                    "✨",
+
+                position:
+                    Number(
+                        section.position || 0
+                    ),
+
+                products:
+
+                    data.products.filter(
+
+                        p =>
+
+                            ids.includes(
+                                String(
+                                    p.id
+                                )
+                            )
+
+                    )
+
+            };
+
+        }
+
+    )
+
+    .filter(
+
+        section =>
+
+            section.products.length
+
+    );
+
+data.sections = sections || [];
+
+data.sectionProducts = sectionProducts || [];
+
+
+console.log(
+    "NOVA STORE LOADED:",
+    {
+        
+
+        store:
+            data.store,
+
+        products:
+            data.products.length,
+
+        categories:
+            data.categories.length
+
+    }
+);
+
+
+/* =================================================
+   VISIT COUNTER — خلفية فقط، لا يُنتظر
+================================================= */
+
+supabaseRequest(
+    "store_visits",
+    {
+        method: "POST",
+        prefer: "return=minimal",
+        body: {
+            }
+    }
+)["catch"](() => {});
+
+
+    }catch(error){
+
+        console.error(
+            "NOVA STORE LOAD ERROR:",
+            error
+        );
+
+
+        document.body.innerHTML = `
+
+            <div style="
+                min-height:100vh;
+                display:grid;
+                place-items:center;
+                padding:30px;
+                font-family:Arial;
+                background:#f7f7f9;
+                text-align:center;
+            ">
+
+                <div style="
+                    background:white;
+                    padding:30px;
+                    border-radius:20px;
+                    max-width:500px;
+                    width:100%;
+                    box-shadow:0 10px 30px #0001;
+                ">
+
+                    <div style="
+                        font-size:45px;
+                        margin-bottom:15px
+                    ">
+                        ⚠️
+                    </div>
+
+                    <h2>
+                        تعذر تحميل المتجر
+                    </h2>
+
+                    <p style="
+                        color:#777;
+                        line-height:1.8;
+                        margin-top:10px
+                    ">
+                        تأكد من رابط المتجر
+                        واتصال الإنترنت
+                        وإعدادات Supabase.
+                    </p>
+
+                    <p style="
+                        direction:ltr;
+                        text-align:left;
+                        background:#f5f5f7;
+                        padding:12px;
+                        border-radius:10px;
+                        margin-top:15px;
+                        font-size:12px;
+                        overflow:auto
+                    ">
+                        ${esc(error.message)}
+                    </p>
+
+                    <button
+                        onclick="location.reload()"
+                        style="
+                            margin-top:15px;
+                            width:100%;
+                            padding:13px;
+                            border:0;
+                            border-radius:11px;
+                            background:#6d4aff;
+                            color:white;
+                            font-weight:bold;
+                            cursor:pointer
+                        "
+                    >
+                        إعادة المحاولة
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        throw error;
+
+    }
+
+}
+
+
+/* =====================================================
+   MONEY
+===================================================== */
+
+function money(value){
+
+    return Number(value || 0)
+        .toLocaleString("ar-SY")
+        + " ل.س";
+
+}
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+function esc(value){
+
+    return String(value ?? "")
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+function jsStr(value){
+
+    const s = JSON.stringify(String(value ?? ""));
+
+    return s
+
+        .replace(/</g, "\\u003c")
+        .replace(/>/g, "\\u003e")
+        .replace(/'/g, "\\u0027");
+
+}
+
+
+function safeImgSrc(url){
+
+    const u = String(url ?? "");
+
+    return u.startsWith("https:") ? u : "";
+
+}
+
+function optImg(url, w){
+
+    const u = String(url || "");
+
+    if(!u.startsWith("https:"))
+        return "";
+
+    if(u.indexOf("images.unsplash.com") === -1)
+        return u;
+
+    if(!w)
+        return u;
+
+    if(u.indexOf("w=") === -1)
+        return u +
+            (u.indexOf("?") === -1 ? "?" : "&") +
+            "w=" + w + "&q=75";
+
+    return u
+        .replace(/([?&])w=\d+/i, "$1w=" + w)
+        .replace(/([?&])q=\d+/i, "$1q=75");
+
+}
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+async function init(){
+
+    loadCustomerAccount();
+
+    const cached = readStoreCache();
+
+    if(cached){
+        data.store = cached.store || data.store;
+        data.settings = cached.settings || data.settings;
+        data.banners = cached.banners || [];
+        data.categories = cached.categories || [];
+        data.products = cached.products || [];
+        data.pageSections = cached.pageSections || [];
+        data.sections = cached.sections || [];
+        data.sectionProducts = cached.sectionProducts || [];
+
+        renderStore();
+        await refreshCustomerAccount();
+        if(!requireCustomerApproved()) { /* gate */ }
+
+        setTimeout(async () => {
+            try{
+                await loadStore();
+                renderStore();
+                writeStoreCache();
+                await refreshCustomerAccount();
+                if(!requireCustomerApproved()) { /* still gated */ }
+            }catch(e){}
+        }, 50);
+        return;
+    }
+
+    await loadStore();
+    renderStore();
+    writeStoreCache();
+    await refreshCustomerAccount();
+    requireCustomerApproved();
+}
+
+function renderStore(){
+
+    loadFavorites();
+
+    cleanFavorites();
+
+    document.documentElement
+        .style
+        .setProperty(
+
+            "--bg",
+
+            data.settings.bg ||
+            "#f7f7f9"
+
+        );
+
+    document.documentElement
+        .style
+        .setProperty(
+
+            "--btn",
+
+            data.settings.button ||
+            "#6d4aff"
+
+        );
+
+    document.getElementById(
+        "storeName"
+    ).textContent =
+
+        data.settings.name ||
+        "NOVA STORE";
+
+    document.getElementById(
+        "subtitle"
+    ).textContent =
+
+        data.settings.subtitle ||
+        "";
+
+    const logoEl =
+        document.getElementById(
+            "logo"
+        );
+
+    if(data.settings.logo){
+
+        logoEl.src =
+            data.settings.logo;
+
+        logoEl.style.display =
+            "block";
+
+    }else{
+
+        logoEl.style.display =
+            "none";
+
+    }
+
+    renderBanner();
+
+    renderCategories();
+
+    renderHome();
+
+    updateBadges();
+
+}
+
+
+/* =====================================================
+   BANNER
+===================================================== */
+
+function renderBanner(){
+
+    const b =
+        data.banners[0];
+
+    if(!b){
+
+        document.getElementById(
+            "topBanner"
+        ).style.display =
+            "none";
+
+        return;
+
+    }
+
+    document.getElementById(
+        "topBanner"
+    ).style.display =
+        "block";
+
+    bannerContentEl.innerHTML = `
+
+        <img
+            src="${optImg(
+                b.image || "",
+                800
+            )}"
+            fetchpriority="high"
+            decoding="async"
+        >
+
+        <div class="overlay">
+
+            <div>
+
+                <h1>
+                    ${esc(
+                        b.title || ""
+                    )}
+                </h1>
+
+                <p>
+                    ${esc(
+                        b.text || ""
+                    )}
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SECOND BANNER
+===================================================== */
+
+function renderSecondBanner(){
+
+    const el =
+        document.getElementById(
+            "secondBannerContent"
+        );
+
+
+    const b =
+        data.banners[1];
+
+
+    if(!el || !b)
+        return;
+
+
+    el.innerHTML = `
+
+        <img
+            loading="lazy"
+            decoding="async"
+            src="${optImg(
+                b.image || "",
+                700
+            )}"
+        >
+
+        <div class="overlay">
+
+            <div>
+
+                <h1>
+                    ${esc(
+                        b.title || ""
+                    )}
+                </h1>
+
+                <p>
+                    ${esc(
+                        b.text || ""
+                    )}
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   BANNER ACTION
+===================================================== */
+
+function bannerAction(type){
+
+    document.body.classList.remove(
+        "categoryMode"
+    );
+
+
+    renderCategories();
+
+
+    let products = [];
+
+
+    if(type === "offers"){
+
+        products =
+            data.products.filter(
+                p =>
+                    p.offers === true
+            );
+
+    }
+
+    else if(type === "best"){
+
+        products =
+            data.products.filter(
+                p =>
+                    p.best === true
+            );
+
+    }
+
+    else if(type === "new"){
+
+        products =
+            data.products.filter(
+                p =>
+                    p.newest === true
+            );
+
+    }
+
+    else{
+
+        products =
+            data.products;
+
+    }
+
+
+    renderSearchSection(
+        products
+    );
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   CATEGORIES
+===================================================== */
+
+function renderCategories(
+    activeId = ""
+){
+
+    let html = `
+
+        <div
+            class="category ${
+                !activeId
+                ? "active"
+                : ""
+            }"
+            data-id=""
+            onclick="showAllProducts()"
+        >
+
+            <img
+                loading="lazy"
+                decoding="async"
+                src="${optImg(
+                    data.settings.logo ||
+                    data.banners[0]?.image ||
+                    "",
+                    160
+                )}"
+            >
+
+            <p>
+                الكل
+            </p>
+
+        </div>
+
+    `;
+
+
+    html +=
+
+        data.categories
+
+        .map(
+
+            c => `
+
+                <div
+                    class="category ${
+                        String(activeId) ===
+                        String(c.id)
+                        ? "active"
+                        : ""
+                    }"
+data-id="${esc(c.id)}"
+                    onclick='openCategory(${jsStr(
+                        c.id
+                    )})'
+                >
+
+                    <img
+                        loading="lazy"
+                        decoding="async"
+                        src="${optImg(
+                            c.image || "",
+                            160
+                        )}"
+                    >
+
+                    <p>
+                        ${esc(c.name)}
+                    </p>
+
+                </div>
+
+            `
+
+        )
+
+        .join("");
+
+
+    categoriesEl.innerHTML =
+        html;
+
+}
+
+
+/* =====================================================
+   OPEN CATEGORY
+===================================================== */
+
+function openCategory(id){
+
+    const wanted =
+        String(id);
+
+
+    const category =
+        data.categories.find(
+
+            c =>
+                String(c.id) ===
+                wanted
+
+        );
+
+
+    if(!category)
+        return;
+
+
+    document.body.classList.add(
+        "categoryMode"
+    );
+
+
+    renderCategories(
+        wanted
+    );
+
+
+    const products =
+        data.products.filter(
+
+            p =>
+                String(p.category) ===
+                wanted
+
+        );
+
+
+    renderFilteredProducts(
+
+        category.name,
+
+        products,
+
+        true
+
+    );
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   SHOW ALL
+===================================================== */
+
+function showAllProducts(){
+
+    document.body.classList.remove(
+        "categoryMode"
+    );
+
+
+    renderCategories();
+
+    renderHome();
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   HOME SECTIONS
+===================================================== */
+
+function getHomeSections(){
+
+    return (data.pageSections || [])
+
+        .map(
+
+            section => ({
+
+                ...section,
+
+                products:
+                    section.products ||
+                    []
+
+            })
+
+        )
+
+        .filter(
+
+            section =>
+                section.products.length
+
+        );
+
+}
+
+
+/* =====================================================
+   RENDER HOME
+===================================================== */
+
+function renderHome(){
+
+    document.body.classList.remove(
+        "categoryMode"
+    );
+
+
+    renderCategories();
+
+
+    renderSections(
+        getHomeSections()
+    );
+
+}
+
+
+/* =====================================================
+   RENDER SECTIONS
+===================================================== */
+
+function renderSections(
+    sections
+){
+
+    let html = "";
+
+
+    sections.forEach(
+
+        (section,index) => {
+
+            html += `
+
+                <section
+                    class="productSection"
+                >
+
+                    <div
+                        class="sectionHead"
+                    >
+
+                        <h2>
+                            ${esc(
+                                section.icon ||
+                                "✨"
+                            )}
+
+                            ${esc(
+                                section.title ||
+                                ""
+                            )}
+                        </h2>
+
+                        <span>
+                            ${esc(
+                                section.subtitle ||
+                                ""
+                            )}
+                        </span>
+
+                    </div>
+
+                    <div class="track">
+
+                        ${
+                            section.products
+                            .map(card)
+                            .join("")
+                        }
+
+                    </div>
+
+                </section>
+
+            `;
+
+
+            if(
+                index === 0 &&
+                data.banners[1]
+            ){
+
+                html += `
+
+                    <div
+                        class="banner"
+                        style="margin-bottom:30px"
+                    >
+
+                        <div
+                            id="secondBannerContent"
+                        ></div>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+    );
+
+
+    homeSectionsEl.innerHTML =
+
+        html ||
+
+        `
+
+            <div class="empty">
+
+                لا توجد منتجات للعرض حالياً.
+
+            </div>
+
+        `;
+
+
+    renderSecondBanner();
+
+}
+
+
+/* =====================================================
+   FILTERED PRODUCTS
+===================================================== */
+
+function renderFilteredProducts(
+
+    title,
+
+    products,
+
+    isCategory = false
+
+){
+
+    homeSectionsEl.innerHTML = `
+
+        <section
+            class="productSection"
+        >
+
+            <div class="sectionHead">
+
+                <h2>
+                    🛍️ ${esc(title)}
+                </h2>
+
+                <span>
+                    ${products.length} منتج
+                </span>
+
+            </div>
+
+            ${
+
+                products.length
+
+                ?
+
+                `
+
+                    <div
+                        class="${
+                            isCategory
+                            ? "categoryProducts"
+                            : "track"
+                        }"
+                    >
+
+                        ${
+                            products
+                            .map(card)
+                            .join("")
+                        }
+
+                    </div>
+
+                `
+
+                :
+
+                `
+
+                    <div class="empty">
+
+                        لا يوجد منتجات بهذا القسم حالياً.
+
+                    </div>
+
+                `
+
+            }
+
+        </section>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function search(value){
+
+    const q =
+        String(value || "")
+        .trim()
+        .toLowerCase();
+
+
+    if(!q){
+
+        if(
+
+            document.body
+            .classList
+            .contains(
+                "categoryMode"
+            )
+
+        ){
+
+            const active =
+                document.querySelector(
+                    ".category.active"
+                );
+
+
+            const id =
+                active
+                ?
+                active.getAttribute(
+                    "data-id"
+                )
+                :
+                "";
+
+
+            if(id){
+
+                const category =
+                    data.categories.find(
+
+                        c =>
+                            String(c.id) ===
+                            String(id)
+
+                    );
+
+
+                if(category){
+
+                    renderFilteredProducts(
+
+                        category.name,
+
+                        data.products.filter(
+
+                            p =>
+                                String(
+                                    p.category
+                                ) ===
+                                String(id)
+
+                        ),
+
+                        true
+
+                    );
+
+                }
+
+            }else{
+
+                renderHome();
+
+            }
+
+        }else{
+
+            renderHome();
+
+        }
+
+        return;
+
+    }
+
+
+    document.body.classList.remove(
+        "categoryMode"
+    );
+
+
+    renderCategories();
+
+
+    const products =
+        data.products.filter(
+
+            p =>
+
+                String(
+                    p.name || ""
+                )
+                .toLowerCase()
+                .includes(q)
+
+        );
+
+
+    renderSearchSection(
+        products
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH RESULTS
+===================================================== */
+
+function renderSearchSection(
+    products
+){
+
+    homeSectionsEl.innerHTML = `
+
+        <section
+            class="productSection"
+        >
+
+            <div class="sectionHead">
+
+                <h2>
+                    🔍 نتائج البحث
+                </h2>
+
+                <span>
+                    ${products.length} منتج
+                </span>
+
+            </div>
+
+            ${
+
+                products.length
+
+                ?
+
+                `
+
+                    <div class="track">
+
+                        ${
+                            products
+                            .map(card)
+                            .join("")
+                        }
+
+                    </div>
+
+                `
+
+                :
+
+                `
+
+                    <div class="empty">
+
+                        لم نجد منتجات مطابقة.
+
+                    </div>
+
+                `
+
+            }
+
+        </section>
+
+    `;
+
+}
+
+
+/* =====================================================
+   PRODUCT CARD
+===================================================== */
+
+function card(product){
+
+    const liked =
+        isFavorite(
+            product.id
+        );
+
+
+    return `
+
+        <article class="product"
+            onclick='openProduct(${jsStr(
+                product.id
+            )})'
+        >
+
+            <button
+                class="heart"
+                data-favorite-id="${esc(
+                    product.id
+                )}"
+                onclick='
+                    event.stopPropagation();
+                    toggleFavorite(${jsStr(
+                        product.id
+                    )})
+                '
+            >
+                ${
+                    liked
+                    ? "❤️"
+                    : "♡"
+                }
+            </button>
+
+
+            <img
+                loading="lazy"
+                decoding="async"
+                src="${optImg(
+                    product.images?.[0],
+                    450
+                )}"
+                onclick='
+                    openProduct(${jsStr(
+                        product.id
+                    )})
+                '
+            >
+
+
+            <div class="info">
+
+                <h3>
+                    ${esc(
+                        product.name
+                    )}
+                </h3>
+
+
+                <div class="price">
+
+                    <span class="new">
+
+                        ${money(
+                            product.price
+                        )}
+
+                    </span>
+
+
+                    ${
+                        Number(
+                            product.oldPrice
+                        ) >
+
+                        Number(
+                            product.price
+                        )
+
+                        ?
+
+                        `
+
+                            <span class="old">
+
+                                ${money(
+                                    product.oldPrice
+                                )}
+
+                            </span>
+
+                        `
+
+                        :
+
+                        ""
+
+                    }
+
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =====================================================
+   PRODUCT PAGE
+===================================================== */
+
+function openProduct(id){
+
+    const wanted =
+        String(id);
+
+
+    current =
+        data.products.find(
+
+            p =>
+                String(p.id) ===
+                wanted
+
+        );
+
+
+    if(!current)
+        return;
+
+
+    /*
+       إغلاق أي صفحة أخرى مفتوحة فوقها
+       (مثل المفضلة) حتى لا تبقى فوق
+       صفحة المنتج وتخفيها.
+    */
+
+    favoritesPageEl.classList.remove(
+        "show"
+    );
+
+
+    qty = 1;
+
+    selected = {};
+
+
+    document.getElementById(
+        "productName"
+    ).textContent =
+
+        current.name ||
+        "";
+
+
+    document.getElementById(
+        "productPrice"
+    ).textContent =
+
+        money(
+            current.price
+        );
+
+
+    document.getElementById(
+        "productOld"
+    ).textContent =
+
+        Number(
+            current.oldPrice
+        ) >
+
+        Number(
+            current.price
+        )
+
+        ?
+
+        money(
+            current.oldPrice
+        )
+
+        :
+
+        "";
+
+
+    document.getElementById(
+        "description"
+    ).textContent =
+
+        current.description ||
+        "لا يوجد وصف.";
+
+
+    const mainImage =
+        document.getElementById(
+            "mainImage"
+        );
+
+    galleryIndex = 0;
+
+    const imgList =
+        (current.images || []);
+
+    mainImage.src =
+        optImg(
+            imgList[0],
+            900
+        );
+
+    updateGalleryCounter(imgList.length);
+
+
+    const thumbs =
+        document.getElementById(
+            "thumbs"
+        );
+
+
+    thumbs.innerHTML =
+
+        imgList
+
+        .map(
+
+            (image,index) => `
+
+                <img
+                    class="thumb ${
+                        index === 0
+                        ? "active"
+                        : ""
+                    }"
+                    src="${optImg(image, 200)}"
+                    onclick='document.getElementById("mainImage").src=${jsStr(optImg(image, 900))};
+                        galleryIndex=${index};
+                        updateGalleryCounter(${imgList.length});
+                        document
+                        .querySelectorAll(".thumb")
+                        .forEach(
+                            x =>
+                            x.classList.remove(
+                                "active"
+                            )
+                        );
+                        this.classList.add(
+                            "active"
+                        );'
+                >
+
+            `
+
+        )
+
+        .join("");
+
+
+    renderOptions();
+
+    qtyEl();
+
+
+    document.getElementById(
+        "bigHeart"
+    ).textContent =
+
+        isFavorite(
+            current.id
+        )
+
+        ?
+
+        "❤️"
+
+        :
+
+        "♡";
+
+
+    const addBtn =
+        document.getElementById(
+            "addBtn"
+        );
+
+
+    if(
+        Number(
+            current.stock
+        ) <= 0
+    ){
+
+        addBtn.disabled =
+            true;
+
+        addBtn.textContent =
+            "نفد المخزون";
+
+    }else{
+
+        addBtn.disabled =
+            false;
+
+        addBtn.textContent =
+            "أضف إلى السلة 🛒";
+
+    }
+
+
+    productPageEl.classList.add(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* =====================================================
+   CLOSE PRODUCT
+===================================================== */
+
+function closeProduct(){
+
+    productPageEl.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+function updateGalleryCounter(total){
+
+    const counter =
+        document.getElementById(
+            "galleryCounter"
+        );
+
+    if(!counter)
+        return;
+
+    counter.textContent =
+        (galleryIndex + 1) +
+        " / " +
+        Math.max(total, 1);
+
+}
+
+
+function galleryStep(dir){
+
+    if(!current)
+        return;
+
+    const imgList =
+        (current.images || []);
+
+    if(imgList.length === 0)
+        return;
+
+    const mainImage =
+        document.getElementById(
+            "mainImage"
+        );
+
+    galleryIndex =
+        (galleryIndex + dir + imgList.length) %
+        imgList.length;
+
+    mainImage.src =
+        optImg(
+            imgList[galleryIndex],
+            900
+        );
+
+    document
+        .querySelectorAll(".thumb")
+        .forEach((x,index) => {
+            x.classList.toggle(
+                "active",
+                index === galleryIndex
+            );
+        });
+
+    updateGalleryCounter(imgList.length);
+
+}
+
+
+/* =====================================================
+   OPTIONS
+===================================================== */
+
+function renderOptions(){
+
+    const area =
+        document.getElementById(
+            "optionsArea"
+        );
+
+
+    area.innerHTML = "";
+
+
+    (current.options || [])
+
+    .forEach(
+
+        (group,index) => {
+
+            if(
+
+                !selected[index] &&
+                group.values?.length
+
+            ){
+
+                selected[index] =
+                    group.values[0];
+
+            }
+
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.innerHTML = `
+
+                <div class="optionTitle">
+
+                    ${esc(
+                        group.title ||
+                        ""
+                    )}
+
+                </div>
+
+
+                <div class="options">
+
+                    ${
+                        (
+                            group.values ||
+                            []
+                        )
+
+                        .map(
+
+                            value => `
+
+                                <button
+                                    class="option ${
+                                        selected[index] === value
+                                        ? "selected"
+                                        : ""
+                                    }"
+                                    onclick='selectOption(
+                                        ${index},
+                                        ${jsStr(value)}
+                                    )'
+                                >
+
+                                    ${esc(value)}
+
+                                </button>
+
+                            `
+
+                        )
+
+                        .join("")
+
+                    }
+
+                </div>
+
+            `;
+
+
+            area.appendChild(
+                div
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================================
+   SELECT OPTION
+===================================================== */
+
+function selectOption(
+
+    index,
+
+    value
+
+){
+
+    selected[index] =
+        value;
+
+
+    renderOptions();
+
+}
+
+
+/* =====================================================
+   QUANTITY
+===================================================== */
+
+function qtyEl(){
+
+    document.getElementById(
+        "qty"
+    ).textContent =
+        qty;
+
+}
+
+
+function changeQty(number){
+
+    qty += number;
+
+
+    if(qty < 1)
+        qty = 1;
+
+
+    if(
+
+        current &&
+
+        qty >
+        Number(
+            current.stock
+        )
+
+    ){
+
+        qty =
+            Number(
+                current.stock
+            );
+
+    }
+
+
+    qtyEl();
+
+}
+
+
+/* =====================================================
+   FAVORITES
+===================================================== */
+
+function toggleFavorite(id){
+
+    const wanted =
+        String(id);
+
+
+    if(!wanted)
+        return;
+
+
+    if(
+        isFavorite(wanted)
+    ){
+
+        favoriteIds =
+
+            favoriteIds.filter(
+
+                x =>
+                    String(x) !==
+                    wanted
+
+            );
+
+    }else{
+
+        favoriteIds.push(
+            wanted
+        );
+
+    }
+
+
+    favoriteIds =
+
+        [
+            ...new Set(
+
+                favoriteIds
+                .map(
+                    x =>
+                        String(x)
+                )
+
+            )
+        ];
+
+
+    saveFavorites();
+
+    updateBadges();
+
+
+    document
+        .querySelectorAll(
+            "[data-favorite-id]"
+        )
+        .forEach(
+
+            button => {
+
+                const productId =
+                    String(
+
+                        button.getAttribute(
+                            "data-favorite-id"
+                        )
+
+                    );
+
+
+                button.textContent =
+
+                    isFavorite(
+                        productId
+                    )
+
+                    ?
+
+                    "❤️"
+
+                    :
+
+                    "♡";
+
+            }
+
+        );
+
+
+    if(
+
+        current &&
+
+        String(
+            current.id
+        ) ===
+
+        wanted
+
+    ){
+
+        document.getElementById(
+            "bigHeart"
+        ).textContent =
+
+            isFavorite(
+                wanted
+            )
+
+            ?
+
+            "❤️"
+
+            :
+
+            "♡";
+
+    }
+
+
+    if(
+
+        favoritesPageEl
+        .classList
+        .contains(
+            "show"
+        )
+
+    ){
+
+        renderFavorites();
+
+    }
+
+}
+
+
+/* =====================================================
+   FAVORITES PAGE
+===================================================== */
+
+function openFavorites(){
+
+    loadFavorites();
+
+    cleanFavorites();
+
+    renderFavorites();
+
+
+    favoritesPageEl.classList.add(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeFavorites(){
+
+    favoritesPageEl.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+function renderFavorites(){
+
+    loadFavorites();
+
+    cleanFavorites();
+
+
+    const favoriteProducts =
+
+        data.products.filter(
+
+            product =>
+
+                isFavorite(
+                    product.id
+                )
+
+        );
+
+
+    if(
+        !favoriteProducts.length
+    ){
+
+        favoritesListEl.innerHTML = `
+
+            <div
+                class="empty"
+                style="grid-column:1/-1"
+            >
+
+                <div
+                    style="
+                        font-size:45px;
+                        margin-bottom:12px
+                    "
+                >
+                    ♡
+                </div>
+
+
+                <h3
+                    style="
+                        margin-bottom:8px
+                    "
+                >
+                    المفضلة فارغة
+                </h3>
+
+
+                <p>
+                    اضغط ❤️ على أي منتج
+                    لإضافته هنا
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    favoritesListEl.innerHTML =
+
+        favoriteProducts
+
+        .map(
+            product =>
+                card(product)
+        )
+
+        .join("");
+
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function addCart(){
+
+    if(
+
+        !current ||
+
+        Number(
+            current.stock
+        ) <= 0
+
+    )
+
+        return;
+
+
+    const optionKey =
+        JSON.stringify(
+            selected
+        );
+
+
+    let item =
+
+        cart.find(
+
+            x =>
+
+                String(
+                    x.productId
+                ) ===
+
+                String(
+                    current.id
+                )
+
+                &&
+
+                x.options ===
+                optionKey
+
+        );
+
+
+    if(item){
+
+        item.qty =
+
+            Math.min(
+
+                Number(
+                    item.qty
+                ) + qty,
+
+                Number(
+                    current.stock
+                )
+
+            );
+
+    }else{
+
+        cart.push({
+
+            id:
+                uid(),
+
+            productId:
+                String(
+                    current.id
+                ),
+
+            qty:
+                qty,
+
+            options:
+                optionKey
+
+        });
+
+    }
+
+
+    localStorage.setItem(
+
+        cartKey(),
+
+        JSON.stringify(
+            cart
+        )
+
+    );
+
+
+    updateBadges();
+
+
+    showToast(
+        "تمت إضافة المنتج إلى السلة"
+    );
+
+
+    closeProduct();
+
+    openCart();
+
+}
+
+
+/* =====================================================
+   UID
+===================================================== */
+
+function uid(){
+
+    return (
+
+        Date.now() +
+
+        "_" +
+
+        Math.random()
+        .toString(36)
+        .slice(2)
+
+    );
+
+}
+
+
+/* =====================================================
+   OPEN CART
+===================================================== */
+
+function openCart(){
+
+    renderCart();
+
+    renderLastCartOrder();
+
+
+    cartDrawerEl.classList.add(
+        "show"
+    );
+
+}
+
+
+function closeCart(){
+
+    cartDrawerEl.classList.remove(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   RENDER CART
+===================================================== */
+
+function renderCart(){
+
+    let totalPrice = 0;
+
+
+    if(!cart.length){
+
+        document.getElementById(
+            "cartItems"
+        ).innerHTML = `
+
+            <div class="empty">
+
+                السلة فارغة 🛒
+
+            </div>
+
+        `;
+
+
+        document.getElementById(
+            "total"
+        ).textContent =
+            money(0);
+
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "cartItems"
+    ).innerHTML =
+
+        cart
+
+        .map(
+
+            item => {
+
+                const product =
+
+                    data.products.find(
+
+                        p =>
+
+                            String(
+                                p.id
+                            ) ===
+
+                            String(
+                                item.productId
+                            )
+
+                    );
+
+
+                if(!product)
+                    return "";
+
+
+                const line =
+
+                    Number(
+                        product.price
+                    ) *
+
+                    Number(
+                        item.qty
+                    );
+
+
+                totalPrice +=
+                    line;
+
+
+                let options = {};
+
+
+                try{
+
+                    options =
+
+                        JSON.parse(
+
+                            item.options ||
+                            "{}"
+
+                        );
+
+                }catch(e){
+
+                    options = {};
+
+                }
+
+
+                const optionText =
+
+                    Object.values(
+                        options
+                    )
+                    .join(
+                        " • "
+                    );
+
+
+                return `
+
+                    <div class="cartItem">
+
+                        <img
+                            loading="lazy"
+                            decoding="async"
+                            src="${optImg(
+                                product.images?.[0],
+                                160
+                            )}"
+                        >
+
+
+                        <div class="cartInfo">
+
+                            <h3>
+                                ${esc(
+                                    product.name
+                                )}
+                            </h3>
+
+
+                            <small>
+                                ${esc(
+                                    optionText
+                                )}
+                            </small>
+
+
+                            <div
+                                style="
+                                    color:var(--btn);
+                                    font-weight:bold;
+                                    margin-top:5px
+                                "
+                            >
+                                ${money(line)}
+                            </div>
+
+
+                            <div
+                                class="cartControls"
+                            >
+
+                                <button
+                                    onclick='
+                                        cartQty(
+                                            ${jsStr(
+                                                item.id
+                                            )},
+                                            -1
+                                        )
+                                    '
+                                >
+                                    −
+                                </button>
+
+
+                                <b>
+                                    ${esc(item.qty)}
+                                </b>
+
+
+                                <button
+                                    onclick='
+                                        cartQty(
+                                            ${jsStr(
+                                                item.id
+                                            )},
+                                            1
+                                        )
+                                    '
+                                >
+                                    +
+                                </button>
+
+
+                                <button
+                                    onclick='
+                                        removeCart(
+                                            ${jsStr(
+                                                item.id
+                                            )}
+                                        )
+                                    '
+                                    style="
+                                        color:#d33;
+                                        margin-right:8px
+                                    "
+                                >
+                                    🗑
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+
+        .join("");
+
+
+    document.getElementById(
+        "total"
+    ).textContent =
+
+        money(
+            totalPrice
+        );
+
+}
+
+
+/* =====================================================
+   CART QTY
+===================================================== */
+
+function cartQty(
+
+    id,
+
+    number
+
+){
+
+    const item =
+
+        cart.find(
+
+            x =>
+
+                String(
+                    x.id
+                ) ===
+
+                String(
+                    id
+                )
+
+        );
+
+
+    if(!item)
+        return;
+
+
+    const product =
+
+        data.products.find(
+
+            x =>
+
+                String(
+                    x.id
+                ) ===
+
+                String(
+                    item.productId
+                )
+
+        );
+
+
+    item.qty =
+
+        Number(
+            item.qty
+        ) +
+
+        number;
+
+
+    if(item.qty < 1){
+
+        cart =
+
+            cart.filter(
+
+                x =>
+
+                    String(
+                        x.id
+                    ) !==
+
+                    String(
+                        id
+                    )
+
+            );
+
+    }
+
+
+    if(
+
+        product &&
+
+        item.qty >
+        Number(
+            product.stock
+        )
+
+    ){
+
+        item.qty =
+
+            Number(
+                product.stock
+            );
+
+    }
+
+
+    localStorage.setItem(
+
+        cartKey(),
+
+        JSON.stringify(
+            cart
+        )
+
+    );
+
+
+    renderCart();
+
+    updateBadges();
+
+}
+
+
+/* =====================================================
+   REMOVE CART
+===================================================== */
+
+function removeCart(id){
+
+    cart =
+
+        cart.filter(
+
+            x =>
+
+                String(
+                    x.id
+                ) !==
+
+                String(
+                    id
+                )
+
+        );
+
+
+    localStorage.setItem(
+
+        cartKey(),
+
+        JSON.stringify(
+            cart
+        )
+
+    );
+
+
+    renderCart();
+
+    updateBadges();
+
+
+    showToast(
+        "تم حذف المنتج"
+    );
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+/* =====================================================
+   CHECKOUT SELECTS (المحافظة + طريقة الدفع)
+===================================================== */
+
+const FALLBACK_GOVERNORATES = [
+    "دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية",
+    "طرطوس","إدلب","درعا","السويداء","القنيطرة",
+    "دير الزور","الرقة","الحسكة"
+];
+
+function populateCheckoutSelects(){
+    const box = document.getElementById("checkoutAccountInfo");
+    if(!box) return;
+    const a = customerAccount || {};
+    box.innerHTML =
+        '<b>الاسم:</b> ' + esc(a.name||'') + '<br>' +
+        '<b>الهاتف:</b> ' + esc(a.phone||'') + '<br>' +
+        '<b>المحافظة:</b> ' + esc(a.city||'') + '<br>' +
+        '<b>المنطقة:</b> ' + esc(a.area||'') + '<br>' +
+        '<b>العنوان:</b> ' + esc(a.address||'') +
+        (a.notes ? '<br><b>ملاحظات:</b> ' + esc(a.notes) : '');
+}
+
+function checkout(){
+    if(!requireCustomerApproved()) return;
+    if(!cart.length){ alert("السلة فارغة"); return; }
+    populateCheckoutSelects();
+    renderCheckout();
+    cartDrawerEl.classList.remove("show");
+    checkoutPageEl.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeCheckout(){
+    checkoutPageEl.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function calculateCartTotal(){
+
+    let total = 0;
+
+
+    cart.forEach(
+
+        item => {
+
+            const product =
+
+                data.products.find(
+
+                    p =>
+
+                        String(
+                            p.id
+                        ) ===
+
+                        String(
+                            item.productId
+                        )
+
+                );
+
+
+            if(product){
+
+                total +=
+
+                    Number(
+                        product.price
+                    ) *
+
+                    Number(
+                        item.qty
+                    );
+
+            }
+
+        }
+
+    );
+
+
+    return total;
+
+}
+
+
+/* =====================================================
+   CHECKOUT SUMMARY
+===================================================== */
+
+function renderCheckout(){
+
+    const el =
+
+        document.getElementById(
+            "checkoutItems"
+        );
+
+
+    if(!cart.length){
+
+        el.innerHTML = `
+
+            <div class="empty">
+
+                السلة فارغة
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    el.innerHTML =
+
+        cart
+
+        .map(
+
+            item => {
+
+                const product =
+
+                    data.products.find(
+
+                        p =>
+
+                            String(
+                                p.id
+                            ) ===
+
+                            String(
+                                item.productId
+                            )
+
+                    );
+
+
+                if(!product)
+                    return "";
+
+
+                let options = {};
+
+
+                try{
+
+                    options =
+
+                        JSON.parse(
+
+                            item.options ||
+                            "{}"
+
+                        );
+
+                }catch(e){
+
+                    options = {};
+
+                }
+
+
+                const optionText =
+
+                    Object.values(
+                        options
+                    )
+                    .join(
+                        " • "
+                    );
+
+
+                const line =
+
+                    Number(
+                        product.price
+                    ) *
+
+                    Number(
+                        item.qty
+                    );
+
+
+                return `
+
+                    <div
+                        class="orderSummaryItem"
+                    >
+
+                        <div>
+
+                            <b>
+                                ${esc(
+                                    product.name
+                                )}
+                            </b>
+
+
+                            <div
+                                style="
+                                    color:#888;
+                                    margin-top:4px
+                                "
+                            >
+
+                                الكمية:
+                                ${item.qty}
+
+                                ${
+                                    optionText
+
+                                    ?
+
+                                    " • " +
+                                    esc(
+                                        optionText
+                                    )
+
+                                    :
+
+                                    ""
+                                }
+
+                            </div>
+
+                        </div>
+
+
+                        <b>
+                            ${money(line)}
+                        </b>
+
+                    </div>
+
+                `;
+
+            }
+
+        )
+
+        .join("");
+
+
+    document.getElementById(
+        "checkoutTotal"
+    ).textContent =
+
+        money(
+            calculateCartTotal()
+        );
+
+}
+
+
+/* =====================================================
+   CONFIRM ORDER
+===================================================== */
+
+async function confirmOrder(){
+
+    if(!requireCustomerApproved()) return;
+    const a = customerAccount || {};
+    const name = (a.name||"").trim();
+    const phone = (a.phone||"").trim();
+    const city = (a.city||"").trim();
+    const payment = "";
+    const area = (a.area||"").trim();
+    const address = (a.address||"").trim();
+    const notes = (a.notes||"").trim();
+
+    if(!name||!phone||!city||!area||!address){ alert("بيانات حسابك غير مكتملة. يرجى تحديث بيانات الحساب."); return; }
+    if(!cart.length){ alert("السلة فارغة"); return; }
+    if(!data.store?.id){ alert("لم يتم تحميل المتجر"); return; }
+
+    const confirmBtn = document.querySelector(".confirmBtn");
+    if(confirmBtn && confirmBtn.disabled) return;
+    if(confirmBtn){ confirmBtn.disabled = true; confirmBtn.textContent = "جاري إرسال الطلب..."; }
+
+    try{
+
+        /* =================================================
+           إنشاء رقم الطلب
+        ================================================= */
+
+        const orderNumber =
+
+            String(
+                Date.now()
+            )
+            .slice(-6);
+
+
+        /* =================================================
+           تجهيز المنتجات
+        ================================================= */
+
+        const orderItems =
+
+            cart
+
+            .map(
+
+                item => {
+
+                    const product =
+
+                        data.products.find(
+
+                            p =>
+
+                                String(
+                                    p.id
+                                ) ===
+
+                                String(
+                                    item.productId
+                                )
+
+                        );
+
+
+                    if(!product)
+                        return null;
+
+
+                    let options = {};
+
+
+                    try{
+
+                        options =
+
+                            JSON.parse(
+
+                                item.options ||
+                                "{}"
+
+                            );
+
+                    }catch(e){
+
+                        options = {};
+
+                    }
+
+
+                    /*
+                       نحفظ اسم الخيار مع قيمته
+                       مثال: المقاس: L  •  اللون: أحمر
+                    */
+
+                    const savedOptions =
+                        {};
+
+
+                    Object.keys(
+                        options
+                    ).forEach(
+                        key =>{
+
+                            let title =
+                                key;
+
+                            if(
+                                /^\d+$/.test(key)
+                            ){
+
+                                const group =
+                                    (
+                                        Array.isArray(product.options)
+                                        ? product.options
+                                        : []
+                                    )[ Number(key) ];
+
+                                title =
+                                    (
+                                        group &&
+                                        group.title
+                                    )
+                                    || (
+                                        "الخيار " +
+                                        (
+                                            Number(key) + 1
+                                        )
+                                    );
+
+                            }
+
+                            savedOptions[
+                                title
+                            ] =
+                                options[key];
+
+                        }
+                    );
+
+
+                    return {
+
+                        productId:
+                            String(
+                                product.id
+                            ),
+
+                        productName:
+                            product.name ||
+                            "منتج",
+
+                        productImage:
+                            product.images?.[0] ||
+                            "",
+
+                        quantity:
+                            Number(
+                                item.qty || 0
+                            ),
+
+                        price:
+                            Number(
+                                product.price ||
+                                0
+                            ),
+
+                        options:
+                            savedOptions
+
+                    };
+
+                }
+
+            )
+
+            .filter(Boolean);
+
+
+        if(!orderItems.length){
+
+            throw new Error(
+                "لا توجد منتجات صالحة في السلة"
+            );
+
+        }
+
+
+        /* =================================================
+           التحقق من المخزون قبل إرسال الطلب
+           (قراءة حية واحدة صغيرة من Supabase — الكمية على
+           CDN قد تكون مؤقتة، فتؤكَّد لحظياً قبل الإنشاء)
+        ================================================= */
+
+        const cartProductIds =
+            cart
+            .map(item => String(item.productId))
+            .filter(Boolean);
+
+        let liveProducts = [];
+
+        try{
+
+            liveProducts =
+                await supabaseRequest(
+                    "products",
+                    {
+                        query:
+                            "?select=id,stock" +
+                            "" +
+                            "&id=in.(" +
+                            encodeURIComponent(
+                                cartProductIds.join(",")
+                            ) +
+                            ")"
+                    }
+                );
+
+        }catch(e){
+
+            liveProducts = [];
+
+        }
+
+        const liveMap =
+            {};
+
+        (liveProducts || []).forEach(
+            lp => {
+                liveMap[String(lp.id)] =
+                    Number(lp.stock ?? 999999);
+            }
+        );
+
+        const stockIssue =
+            cart
+
+            .map(item => {
+                const product =
+                    data.products.find(
+                        p =>
+                            String(p.id) ===
+                            String(item.productId)
+                    );
+
+                return {
+                    item,
+                    product,
+                    available:
+                        liveMap[String(item.productId)] ??
+                        Number(
+                            product?.stock ?? 999999
+                        )
+                };
+            })
+            .find(
+                ({ item, available }) => {
+
+                    const wanted =
+                        Number(item.qty || 0);
+
+                    return (
+                        available >= 0 &&
+                        wanted > available
+                    );
+
+                }
+            );
+
+        if(stockIssue){
+
+            const pName =
+                stockIssue.product?.name ||
+                "منتج";
+
+            throw new Error(
+                "عذراً، الكمية المطلوبة من \"" +
+                pName +
+                "\" غير متوفرة حالياً.\n" +
+                "يرجى التقليل من الكمية أو إزالة المنتج من السلة."
+            );
+
+        }
+
+
+        /* =================================================
+           حساب الإجمالي
+        ================================================= */
+
+        const total =
+
+            orderItems.reduce(
+
+                (sum,item) =>
+
+                    sum +
+
+                    (
+                        Number(
+                            item.price
+                        ) *
+
+                        Number(
+                            item.quantity
+                        )
+                    ),
+
+                0
+
+            );
+
+
+        /* =================================================
+           INSERT ORDERS
+        ================================================= */
+
+        const orderId =
+            crypto.randomUUID();
+
+                const orderBody = {
+            id: orderId,
+            order_number: orderNumber,
+            customer_name: name,
+            customer_phone: phone,
+            customer_city: city,
+            customer_address: area + " - " + address,
+            customer_notes: notes,
+            payment_method: payment || "",
+            status: "new",
+            total: total,
+            account_id: (customerAccount && customerAccount.id) ? String(customerAccount.id) : null
+        };
+        try{
+            await supabaseRequest("orders",{ method:"POST", query:"", prefer:"return=minimal", body:[orderBody] });
+        }catch(e){
+            const msg = String(e.message||e||"");
+            if(msg.includes("account_id") || msg.includes("column")){
+                const fallback = Object.assign({}, orderBody); delete fallback.account_id;
+                await supabaseRequest("orders",{ method:"POST", query:"", prefer:"return=minimal", body:[fallback] });
+            }else{ throw e; }
+        }
+
+
+        const createdOrder = {
+            id: orderId,
+            created_at: new Date().toISOString()
+        };
+
+
+        /* =================================================
+           INSERT ORDER ITEMS
+        ================================================= */
+
+        const itemRows =
+
+            orderItems.map(
+
+                item => ({
+
+                    order_id:
+                        createdOrder.id,
+
+                    product_id:
+                        item.productId,
+
+                    product_name:
+                        item.productName,
+
+                    product_image:
+                        item.productImage,
+
+                    quantity:
+                        item.quantity,
+
+                    price:
+                        item.price,
+
+                    options:
+                        item.options
+
+                })
+
+            );
+
+
+        await supabaseRequest(
+
+            "order_items",
+
+            {
+
+                method:
+                    "POST",
+
+                query:
+                    "",
+
+                prefer:
+                    "return=minimal",
+
+                body:
+                    itemRows
+
+            }
+
+        );
+
+
+        /* =================================================
+           خصم المخزون بعد نجاح الطلب
+           نعالج كل منتج مطلوب لنقص الكمية المتوفرة
+        ================================================= */
+
+        const demanded =
+            {};
+
+        orderItems.forEach(
+            item => {
+
+                const productId =
+                    String(
+                        item.productId
+                    );
+
+                demanded[productId] =
+                    (demanded[productId] || 0) +
+                    Number(
+                        item.quantity || 0
+                    );
+            }
+        );
+
+        await Promise.all(
+
+            Object.keys(
+                demanded
+            )
+
+            .map(
+
+                productId => {
+
+                    const product =
+                        data.products.find(
+                            p =>
+                                String(p.id) ===
+                                productId
+                        );
+
+                    const liveStock =
+                        liveMap[productId] ??
+                        Number(
+                            product?.stock ?? 0
+                        );
+
+                    const newStock =
+
+                        Math.max(
+                            0,
+                            liveStock
+
+                            -
+
+                            Number(
+                                demanded[productId] || 0
+                            )
+                        );
+
+                    return Promise.resolve(); /* المخزون يُخصم تلقائياً من قاعدة البيانات (trigger) */
+
+                }
+
+            )
+
+        );
+
+
+        /* تحديث المخزون في الذاكرة المحلية */
+
+        Object.keys(
+            demanded
+        )
+        .forEach(
+            productId => {
+
+                const product =
+                    data.products.find(
+                        p =>
+                            String(p.id) ===
+                            productId
+                    );
+
+                if(!product)
+                    return;
+
+                const liveStock =
+                    liveMap[productId] ??
+                    Number(
+                        product?.stock ?? 0
+                    );
+
+                product.stock =
+                    Math.max(
+                        0,
+                        liveStock
+                        -
+                        Number(
+                            demanded[productId] || 0
+                        )
+                    );
+
+            }
+        );
+
+
+        
+
+
+        /* =================================================
+           LOCAL ORDER
+        ================================================= */
+
+        const localOrder = {
+
+            id:
+                createdOrder.id,
+
+            orderNumber:
+                orderNumber,
+
+            status:
+                "جديد",
+
+            createdAt:
+                createdOrder.created_at ||
+                new Date()
+                .toISOString(),
+
+            customer:{
+
+                name:
+                    name,
+
+                phone:
+                    phone,
+
+                city:
+                    city,
+
+                area:
+                    area,
+
+                address:
+                    address,
+
+                notes:
+                    notes
+
+            },
+
+            items:
+                orderItems,
+
+            total:
+                total
+
+        };
+
+
+        /* =================================================
+           تفريغ السلة
+        ================================================= */
+
+        cart = [];
+
+
+        localStorage.setItem(
+
+            cartKey(),
+
+            JSON.stringify(
+                cart
+            )
+
+        );
+
+
+        updateBadges();
+
+
+        /* =================================================
+           عرض النجاح
+        ================================================= */
+
+        showSuccess(
+            localOrder
+        );
+
+
+        checkoutPageEl.classList.remove(
+            "show"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+
+    }catch(error){
+
+        console.error(
+            "SUPABASE ORDER ERROR:",
+            error
+        );
+
+
+        alert(
+
+            "حدث خطأ أثناء إرسال الطلب:\n\n" +
+
+            error.message
+
+        );
+
+
+    }finally{
+
+        if(confirmBtn){
+
+            confirmBtn.disabled =
+                false;
+
+            confirmBtn.textContent =
+                "تأكيد الطلب";
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   SUCCESS
+===================================================== */
+
+function showSuccess(order){
+
+    document.getElementById(
+        "successOrderNumber"
+    ).textContent =
+
+        order.orderNumber;
+
+
+    document.getElementById(
+        "invoiceName"
+    ).textContent =
+
+        order.customer.name;
+
+
+    document.getElementById(
+        "invoicePhone"
+    ).textContent =
+
+        order.customer.phone;
+
+
+    document.getElementById(
+        "invoiceCity"
+    ).textContent =
+
+        order.customer.city;
+
+
+    document.getElementById(
+        "invoiceArea"
+    ).textContent =
+
+        order.customer.area;
+
+
+    document.getElementById(
+        "invoiceAddress"
+    ).textContent =
+
+        order.customer.address;
+
+
+    document.getElementById(
+        "invoiceTotal"
+    ).textContent =
+
+        money(
+            order.total
+        );
+
+
+    successPageEl.classList.add(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+function closeSuccess(){
+
+    successPageEl.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+function finishOrder(){
+
+    successPageEl.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+
+    home();
+
+}
+
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+function updateBadges(){
+
+    loadFavorites();
+
+    cleanFavorites();
+
+
+    if(favCountEl){
+
+        favCountEl.textContent =
+            favoriteIds.length;
+
+    }
+
+
+    if(cartCountEl){
+
+        cartCountEl.textContent =
+
+            cart.reduce(
+
+                (total,item) =>
+
+                    total +
+
+                    Number(
+                        item.qty || 0
+                    ),
+
+                0
+
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer = null;
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    if(!toast)
+        return;
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+
+        setTimeout(
+
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+
+            2200
+
+        );
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function home(){
+
+    closeFavorites();
+
+    closeProduct();
+
+    closeCart();
+
+    closeCheckout();
+
+    closeSuccess();
+
+
+    document.body.classList.remove(
+        "categoryMode"
+    );
+
+
+    const input =
+        document.getElementById(
+            "searchInput"
+        );
+
+
+    if(input)
+        input.value = "";
+
+
+    renderHome();
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+
+/* =====================================================
+   ACCOUNT PAGE / MY ORDERS
+===================================================== */
+function openAccountPage(){
+    if(!requireCustomerApproved()) return;
+    document.getElementById('accountPage').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    renderAccountInfo();
+    renderMyOrders();
+}
+function closeAccountPage(){
+    const el = document.getElementById('accountPage');
+    if(el) el.classList.remove('show');
+    document.body.style.overflow = '';
+}
+function renderAccountInfo(){
+    const box = document.getElementById('accountInfoBox');
+    if(!box) return;
+    const a = customerAccount || {};
+    box.innerHTML = '<b>الاسم:</b> '+esc(a.name||'')+'<br><b>الهاتف:</b> '+esc(a.phone||'')+'<br><b>المحافظة:</b> '+esc(a.city||'')+'<br><b>المنطقة:</b> '+esc(a.area||'')+'<br><b>العنوان:</b> '+esc(a.address||'') + (a.notes?'<br><b>ملاحظات:</b> '+esc(a.notes):'');
+}
+async function fetchMyOrders(){
+    if(!customerAccount) return [];
+    const id = String(customerAccount.id||'');
+    let orders = [];
+    try{
+        if(id && !id.startsWith('local_')){
+            orders = await supabaseRequest('orders',{query:'?select=*,order_items(*)'+'&account_id=eq.'+encodeURIComponent(id)+'&order=created_at.desc'});
+        }
+    }catch(e){ orders = []; }
+    if(!orders || !orders.length){
+        try{
+            const phone = encodeURIComponent(customerAccount.phone||'');
+            orders = await supabaseRequest('orders',{query:'?select=*,order_items(*)'+'&customer_phone=eq.'+phone+'&order=created_at.desc'});
+        }catch(e){ orders = orders || []; }
+    }
+    return (orders||[]).map(function(o){
+        return {
+            id:o.id,
+            order_number:o.order_number,
+            created_at:o.created_at || o.date || new Date().toISOString(),
+            status:o.status||'new',
+            total:Number(o.total||0),
+            received_at:o.received_at||null,
+            items: Array.isArray(o.order_items)? o.order_items.map(function(it){
+                return { id:it.id, product_id:it.product_id, name:it.product_name||'', price:Number(it.price||0), quantity:Number(it.quantity||0), options:it.options||{} };
+            }) : []
+        };
+    });
+}
+function canEditOrder(order){
+    if(!order || order.received_at) return false;
+    const t = new Date(order.created_at).getTime();
+    if(!t) return false;
+    return (Date.now() - t) <= 12*60*60*1000;
+}
+async function renderMyOrders(){
+    const box = document.getElementById('myOrdersList');
+    if(!box) return;
+    box.innerHTML = '<div class="empty">جاري التحميل...</div>';
+    myOrdersCache = await fetchMyOrders();
+    if(!myOrdersCache.length){ box.innerHTML = '<div class="empty">لا توجد طلبات بعد</div>'; return; }
+    box.innerHTML = myOrdersCache.map(function(o){
+        const editable = canEditOrder(o);
+        const itemsHtml = (o.items||[]).map(function(it){
+            const opt = it.options && typeof it.options==='object' ? Object.values(it.options).filter(Boolean).join(' - ') : '';
+            return '<div class="item"><div><b>'+esc(it.name)+'</b>'+(opt?'<div class="muted">'+esc(opt)+'</div>':'')+'<div class="muted">الكمية: '+it.quantity+'</div></div><div><b>'+money(it.price*it.quantity)+'</b></div></div>';
+        }).join('');
+        return '<div class="orderCard">'
+            + '<div class="orderCardTop"><div><b>طلب #'+esc(o.order_number||'')+'</b><div class="muted">'+new Date(o.created_at).toLocaleString('ar-SY')+'</div></div><div><b>'+money(o.total)+'</b><div class="muted">'+esc(statusNameAr(o.status))+'</div></div></div>'
+            + '<div class="items">'+itemsHtml+'</div>'
+            + (o.received_at ? '<div class="muted" style="margin-top:8px;color:#168a4a">تم الاستلام: '+new Date(o.received_at).toLocaleString('ar-SY')+'</div>' : '')
+            + '<div class="orderActions">'
+            + (o.received_at
+                ? '<button class="btnDisabled" disabled>تم استلام الطلب</button>'
+                : (editable
+                    ? '<button class="btnEdit" onclick="editMyOrder(\''+esc(String(o.id))+'\')">تعديل الطلب</button><button class="btnDel" onclick="deleteMyOrder(\''+esc(String(o.id))+'\')">حذف الطلب</button>'
+                    : '<button class="btnDisabled" disabled>انتهت مهلة التعديل (12 ساعة)</button>')
+                  + '<button class="btnEdit" onclick="markOrderReceived(\''+esc(String(o.id))+'\')">تم الاستلام</button>')
+            + '</div></div>';
+    }).join('');
+}
+function statusNameAr(s){
+    return ({new:'جديد',preparing:'قيد التحضير',shipped:'تم الشحن',completed:'مكتمل',cancelled:'ملغي'})[s] || s || '';
+}
+async function markOrderReceived(id){
+    const o = myOrdersCache.find(function(x){ return String(x.id)===String(id); });
+    if(o && o.received_at){ showToast('تم تسجيل الاستلام مسبقاً'); return; }
+    if(!confirm('هل تأكدت من استلام الطلب؟')) return;
+    try{
+        const now = new Date().toISOString();
+        await supabaseRequest('orders',{method:'PATCH', query:'?id=eq.'+encodeURIComponent(id), body:{received_at:now}});
+        if(o) o.received_at = now;
+        showToast('تم حفظ تاريخ الاستلام');
+        renderMyOrders();
+        renderLastCartOrder();
+    }catch(e){
+        const msg = String(e.message||e||'');
+        if(msg.includes('received_at') || msg.includes('column')){
+            alert('يلزم إضافة عمود received_at إلى جدول orders في Supabase أولاً.');
+        }else{
+            alert('تعذر حفظ تاريخ الاستلام: ' + msg);
+        }
+    }
+}
+function orderCardHtml(o, title){
+    const editable = canEditOrder(o);
+    const itemsHtml = (o.items||[]).map(function(it){
+        const opt = it.options && typeof it.options==='object' ? Object.values(it.options).filter(Boolean).join(' - ') : '';
+        return '<div class="item"><div><b>'+esc(it.name)+'</b>'+(opt?'<div class="muted">'+esc(opt)+'</div>':'')+'<div class="muted">الكمية: '+it.quantity+'</div></div><div><b>'+money(it.price*it.quantity)+'</b></div></div>';
+    }).join('');
+    return '<div class="orderCard">'
+        + '<div class="orderCardTop"><div><b>'+esc(title||('طلب #'+ (o.order_number||'')))+'</b><div class="muted">'+new Date(o.created_at).toLocaleString('ar-SY')+'</div></div><div><b>'+money(o.total)+'</b><div class="muted">'+esc(statusNameAr(o.status))+'</div></div></div>'
+        + '<div class="items">'+itemsHtml+'</div>'
+        + (o.received_at ? '<div class="muted" style="margin-top:8px;color:#168a4a">تم الاستلام: '+new Date(o.received_at).toLocaleString('ar-SY')+'</div>' : '')
+        + '<div class="orderActions">'
+        + (o.received_at
+            ? '<button class="btnDisabled" disabled>تم استلام الطلب</button>'
+            : (editable
+                ? '<button class="btnEdit" onclick="editMyOrder(\''+esc(String(o.id))+'\')">تعديل الطلب</button><button class="btnDel" onclick="deleteMyOrder(\''+esc(String(o.id))+'\')">حذف الطلب</button>'
+                : '<button class="btnDisabled" disabled>انتهت مهلة التعديل (12 ساعة)</button>')
+              + '<button class="btnEdit" onclick="markOrderReceived(\''+esc(String(o.id))+'\')">تم الاستلام</button>')
+        + '</div></div>';
+}
+async function renderLastCartOrder(){
+    const box = document.getElementById('lastOrderBox');
+    if(!box) return;
+    loadCustomerAccount();
+    if(!customerAccount || !isApproved()){ box.innerHTML=''; return; }
+    box.innerHTML = '<div class="muted" style="padding:10px 0">جاري تحميل آخر طلب...</div>';
+    let orders = [];
+    try{ orders = await fetchMyOrders(); }catch(e){ orders = []; }
+    myOrdersCache = orders;
+    const o = orders.find(function(x){ return !x.received_at; });
+    if(!o){ box.innerHTML = ''; return; }
+    box.innerHTML = '<div style="margin-top:18px;border-top:1px solid #eee;padding-top:14px">'
+        + '<div style="font-weight:bold;margin-bottom:10px">🧾 آخر سلة طلبتها</div>'
+        + orderCardHtml(o, 'طلب #'+(o.order_number||''))
+        + '</div>';
+}
+async function deleteMyOrder(id){
+    const o = myOrdersCache.find(function(x){ return String(x.id)===String(id); });
+    if(!o) return;
+    if(!canEditOrder(o)){ alert('انتهت مهلة الـ 12 ساعة لهذا الطلب'); return; }
+    if(!confirm('هل أنت متأكد من حذف هذا الطلب؟')) return;
+    try{
+        await supabaseRequest('order_items',{method:'DELETE', query:'?order_id=eq.'+encodeURIComponent(id)});
+        await supabaseRequest('orders',{method:'DELETE', query:'?id=eq.'+encodeURIComponent(id)});
+        showToast('تم حذف الطلب');
+        renderMyOrders();
+        renderLastCartOrder();
+    }catch(e){ alert('تعذر حذف الطلب: '+(e.message||'')); }
+}
+function editMyOrder(id){
+    const o = myOrdersCache.find(function(x){ return String(x.id)===String(id); });
+    if(!o) return;
+    if(!canEditOrder(o)){ alert('انتهت مهلة الـ 12 ساعة لهذا الطلب'); return; }
+    editingOrder = o;
+    editingOrderItems = JSON.parse(JSON.stringify(o.items||[]));
+    fillEditProductOptions();
+    renderEditOrderItems();
+    document.getElementById('editOrderPage').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+function closeEditOrder(){
+    const el = document.getElementById('editOrderPage');
+    if(el) el.classList.remove('show');
+    if(document.getElementById('accountPage').classList.contains('show')) document.body.style.overflow='hidden';
+    else document.body.style.overflow='';
+    editingOrder = null; editingOrderItems = [];
+}
+function fillEditProductOptions(){
+    const sel = document.getElementById('editAddProductSelect');
+    if(!sel) return;
+    const list = (data.products||[]).filter(function(p){ return p && p.id; });
+    sel.innerHTML = '<option value="">اختر منتجاً لإضافته...</option>' + list.map(function(p){
+        return '<option value="'+esc(String(p.id))+'">'+esc(p.name||'منتج')+' — '+money(p.price||0)+'</option>';
+    }).join('');
+}
+function addEditProduct(){
+    const sel = document.getElementById('editAddProductSelect');
+    if(!sel || !sel.value) return;
+    const p = (data.products||[]).find(function(x){ return String(x.id)===String(sel.value); });
+    if(!p) return;
+    const opts = {};
+    (Array.isArray(p.options) ? p.options : []).forEach(function(g){
+        if(g && g.title && Array.isArray(g.values) && g.values.length) opts[g.title] = g.values[0];
+    });
+    const same = editingOrderItems.find(function(it){
+        return String(it.product_id)===String(p.id) && JSON.stringify(it.options||{})===JSON.stringify(opts);
+    });
+    if(same){ same.quantity = Number(same.quantity||1) + 1; }
+    else{
+        editingOrderItems.push({
+            product_id: String(p.id),
+            name: p.name || 'منتج',
+            price: Number(p.price||0),
+            quantity: 1,
+            options: opts
+        });
+    }
+    sel.value = '';
+    renderEditOrderItems();
+}
+function renderEditOrderItems(){
+    const box = document.getElementById('editOrderItems');
+    if(!box) return;
+    if(!editingOrderItems.length){ box.innerHTML='<div class="empty">لا توجد عناصر</div>'; document.getElementById('editOrderTotal').textContent=money(0); return; }
+    box.innerHTML = editingOrderItems.map(function(it, idx){
+        const opt = it.options && typeof it.options==='object' ? Object.values(it.options).filter(Boolean).join(' - ') : '';
+        return '<div class="orderSummaryItem" style="align-items:center"><div style="flex:1"><b>'+esc(it.name)+'</b>'+(opt?'<div style="color:#777;font-size:12px">'+esc(opt)+'</div>':'')+'<div style="color:#777;font-size:12px">'+money(it.price)+' للقطعة</div></div>'
+            + '<div style="display:flex;gap:6px;align-items:center"><button onclick="changeEditQty('+idx+',-1)" style="width:30px;height:30px;border-radius:8px;background:#eee">-</button><b>'+it.quantity+'</b><button onclick="changeEditQty('+idx+',1)" style="width:30px;height:30px;border-radius:8px;background:#eee">+</button><button onclick="removeEditItem('+idx+')" style="margin-right:6px;background:#fff0f0;color:#c62828;padding:6px 8px;border-radius:8px">حذف</button></div></div>';
+    }).join('');
+    const total = editingOrderItems.reduce(function(s,it){ return s + (Number(it.price||0)*Number(it.quantity||0)); },0);
+    document.getElementById('editOrderTotal').textContent = money(total);
+}
+function changeEditQty(idx, delta){
+    if(!editingOrderItems[idx]) return;
+    editingOrderItems[idx].quantity = Math.max(1, Number(editingOrderItems[idx].quantity||1) + delta);
+    renderEditOrderItems();
+}
+function removeEditItem(idx){
+    editingOrderItems.splice(idx,1);
+    renderEditOrderItems();
+}
+async function saveEditedOrder(){
+    if(!editingOrder) return;
+    if(!canEditOrder(editingOrder)){ alert('انتهت مهلة الـ 12 ساعة لهذا الطلب'); return; }
+    if(!editingOrderItems.length){ alert('لا يمكن حفظ طلب بدون عناصر'); return; }
+    const btn = document.getElementById('saveEditOrderBtn');
+    btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+    try{
+        const total = editingOrderItems.reduce(function(s,it){ return s + (Number(it.price||0)*Number(it.quantity||0)); },0);
+        await supabaseRequest('order_items',{method:'DELETE', query:'?order_id=eq.'+encodeURIComponent(editingOrder.id)});
+        const rows = editingOrderItems.map(function(it){
+            return { order_id: editingOrder.id, product_id: it.product_id, product_name: it.name, quantity: Number(it.quantity||0), price: Number(it.price||0), options: it.options||{} };
+        });
+        await supabaseRequest('order_items',{method:'POST', query:'', prefer:'return=minimal', body: rows});
+        await supabaseRequest('orders',{method:'PATCH', query:'?id=eq.'+encodeURIComponent(editingOrder.id), body:{ total: total }});
+        showToast('تم حفظ تعديلات الطلب');
+        closeEditOrder();
+        renderMyOrders();
+        renderLastCartOrder();
+    }catch(e){ alert('تعذر حفظ التعديلات: '+(e.message||'')); }
+    finally{ btn.disabled=false; btn.textContent='حفظ التعديلات'; }
+}
+/* =====================================================
+   START
+===================================================== */
+
+init();
+
+</script>
+
+
+<script>
+
+/* =====================================================
+   PERFORMANCE: LAZY LOADING FOR IMAGES
+   يحمّل الصور فقط عندما تقترب من مجال الرؤية،
+   مع استثناء اللوغو والصورة الرئيسية لتبقى فورية.
+   لا يغير أي مظهر، فقط سرّع تحميل الصفحة.
+===================================================== */
+
+function applyLazyLoading() {
+
+    document
+        .querySelectorAll(
+            "img:not(.logo):not(#mainImage)"
+        )
+        .forEach(
+            img => {
+
+                if(
+                    img.dataset.lazyApplied ||
+                    !img.src
+                ){
+
+                    return;
+                }
+
+                img.loading =
+                    "lazy";
+
+                img.decoding =
+                    "async";
+
+                img.dataset.lazyApplied =
+                    "true";
+            }
+        );
+}
+
+applyLazyLoading();
+
+const lazyObserver =
+    new MutationObserver(
+        applyLazyLoading
+    );
+
+lazyObserver.observe(
+    document.body,
+    {
+        childList: true,
+        subtree: true
+    }
+);
+
+</script>
+
+
+</body>
+</html>
