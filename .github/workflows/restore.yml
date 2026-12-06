@@ -11,7 +11,7 @@ on:
         required: true
 
 env:
-  BACKUP_PREFIX: aladoor     # لازم يطابق المجلد اللي بيحفظ فيه backup.yml
+  BACKUP_PREFIX: store     # لازم يطابق المجلد اللي بيحفظ فيه backup.yml
 
 jobs:
   restore:
@@ -49,7 +49,9 @@ jobs:
           NAME=$(aws s3 ls "s3://$BUCKET/$BACKUP_PREFIX/$PATTERN" --endpoint-url "$ENDPOINT" \
                  | awk '{print $4}' | grep '\.dump$' | sort | tail -1)
           if [ -z "$NAME" ]; then
-            echo "ما لقيت نسخة بهالتاريخ ($INPUT_DATE) داخل $BACKUP_PREFIX/"; exit 1
+            echo "ما لقيت نسخة بهالتاريخ ($INPUT_DATE) داخل المجلد المحدد. الملفات الموجودة بالبكت:"
+            aws s3 ls "s3://$BUCKET/" --recursive --endpoint-url "$ENDPOINT" | tail -20
+            exit 1
           fi
           echo "النسخة المختارة: $NAME"
 
