@@ -3,19 +3,15 @@ name: Restore Supabase from B2 (manual)
 on:
   workflow_dispatch:
     inputs:
-      file:
-        description: "اسم الملف داخل البكت مثل: store/backup-2026-12-05_02-00.dump"
+      date:
+        description: "تاريخ النسخة بصيغة YYYY-MM-DD مثل 2026-12-05 (أو اكتب latest لآخر نسخة)"
         required: true
       confirm:
         description: "اكتب RESTORE للتأكيد"
         required: true
-      scope:
-        description: "نطاق الاستعادة: public (جداول المتجر فقط، الأسلم) أو all (كل شي)"
-        required: true
-        default: "public"
 
 env:
-  BACKUP_PREFIX: store
+  BACKUP_PREFIX: aladoor     # لازم يطابق المجلد اللي بيحفظ فيه backup.yml
 
 jobs:
   restore:
@@ -31,26 +27,55 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client-17
 
-      - name: Download backup
+      - name: Find and download backup
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APPLICATION_KEY }}
           AWS_DEFAULT_REGION: ${{ secrets.B2_REGION }}
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          BUCKET: ${{ secrets.B2_BUCKET_NAME }}
+          ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
-          aws s3 cp "s3://${{ secrets.B2_BUCKET_NAME }}/${{ github.event.inputs.file }}" restore.dump \
-            --endpoint-url "${{ secrets.B2_ENDPOINT }}"
+          if [ "$INPUT_DATE" = "latest" ]; then
+            PATTERN="backup-"
+          elif echo "$INPUT_DATE" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'; then
+            PATTERN="backup-$INPUT_DATE"
+          else
+            echo "صيغة التاريخ غلط. استخدم YYYY-MM-DD مثل 2026-12-05 أو latest"; exit 1
+          fi
+
+          NAME=$(aws s3 ls "s3://$BUCKET/$BACKUP_PREFIX/$PATTERN" --endpoint-url "$ENDPOINT" \
+                 | awk '{print $4}' | grep '\.dump$' | sort | tail -1)
+          if [ -z "$NAME" ]; then
+            echo "ما لقيت نسخة بهالتاريخ ($INPUT_DATE) داخل $BACKUP_PREFIX/"; exit 1
+          fi
+          echo "النسخة المختارة: $NAME"
+
+          aws s3 cp "s3://$BUCKET/$BACKUP_PREFIX/$NAME" restore.dump --endpoint-url "$ENDPOINT"
           pg_restore --list restore.dump > /dev/null
 
-      - name: Restore
+      - name: Restore (public schema)
         env:
           DB_URL: ${{ secrets.SUPABASE_RESTORE_DB_URL }}
         run: |
-          SCHEMA_ARG=""
-          if [ "${{ github.event.inputs.scope }}" = "public" ]; then
-            SCHEMA_ARG="--schema=public"
-          fi
-          # بدون --exit-on-error: أخطاء الكائنات اللي يملكها Supabase بتنعرض وما بتوقف الاستعادة
+          # بدون --exit-on-error: تحذيرات كائنات Supabase ما بتوقف الاستعادة
           pg_restore --dbname="$DB_URL" --clean --if-exists \
-            --no-owner $SCHEMA_ARG restore.dump || echo "انتهت الاستعادة مع تحذيرات، راجع السجل"
+            --no-owner --schema=public restore.dump \
+            || echo "انتهت الاستعادة مع تحذيرات، راجع السجل"
+
+      - name: Re-apply Supabase default grants
+        env:
+          DB_URL: ${{ secrets.SUPABASE_RESTORE_DB_URL }}
+        run: |
+          psql "$DB_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          grant usage on schema public to anon, authenticated, service_role;
+          grant all on all tables in schema public to anon, authenticated, service_role;
+          grant all on all sequences in schema public to anon, authenticated, service_role;
+          grant all on all routines in schema public to anon, authenticated, service_role;
+          alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+          alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+          alter default privileges in schema public grant all on routines to anon, authenticated, service_role;
+          notify pgrst, 'reload schema';
+          SQL
