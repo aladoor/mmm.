@@ -1,47 +1,53 @@
-name: Supabase Backup
+name: Supabase Backup to B2
 
 on:
   schedule:
-    - cron: '0 2 * * *'   # كل يوم 2 الصبح UTC
-  workflow_dispatch:       # لتشغيله يدوي للتجربة
+    - cron: "0 2 * * *"   # كل يوم 02:00 UTC
+  workflow_dispatch:       # تشغيل يدوي من تبويب Actions
+
+env:
+  BACKUP_PREFIX: store     # اسم المجلد داخل البكت، غيّره إذا بدك
 
 jobs:
   backup:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Install PostgreSQL 17 client
         run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update
-          sudo apt-get install -y postgresql-common
-          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-client-17
 
       - name: Dump database
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          /usr/lib/postgresql/17/bin/pg_dump --version
-          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges -F c -f backup.dump
-          ls -lh backup.dump
+          FILE="backup-$(date -u +%Y-%m-%d_%H-%M).dump"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          pg_dump "$DB_URL" \
+            --format=custom --no-owner \
+            --exclude-schema=extensions --exclude-schema=graphql \
+            --exclude-schema=graphql_public --exclude-schema=pgbouncer \
+            --exclude-schema=pgsodium --exclude-schema=realtime \
+            --exclude-schema=_realtime --exclude-schema=supabase_functions \
+            --exclude-schema=vault --exclude-schema=net \
+            --file="$FILE"
+          # فحص سلامة الملف
+          test -s "$FILE"
+          pg_restore --list "$FILE" > /dev/null
+          ls -lh "$FILE"
 
       - name: Upload to Backblaze B2
         env:
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APPLICATION_KEY: ${{ secrets.B2_APPLICATION_KEY }}
-          B2_BUCKET_NAME: ${{ secrets.B2_BUCKET_NAME }}
-          B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APPLICATION_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.B2_REGION }}
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
-          export AWS_ACCESS_KEY_ID="$(printf '%s' "$B2_KEY_ID" | tr -d '[:space:]')"
-          export AWS_SECRET_ACCESS_KEY="$(printf '%s' "$B2_APPLICATION_KEY" | tr -d '[:space:]')"
-          BUCKET="$(printf '%s' "$B2_BUCKET_NAME" | tr -d '[:space:]')"
-          ENDPOINT="$(printf '%s' "$B2_ENDPOINT" | tr -d '[:space:]')"
-
-          # استخراج المنطقة تلقائياً من الـ Endpoint
-          export AWS_DEFAULT_REGION="$(echo "$ENDPOINT" | sed -E 's#https?://s3\.([^.]+)\.backblazeb2\.com.*#\1#')"
-          echo "Region: $AWS_DEFAULT_REGION"
-
-          aws s3 cp backup.dump \
-            "s3://${BUCKET}/backup-$(date +%Y-%m-%d-%H%M).dump" \
-            --endpoint-url "$ENDPOINT"
+          aws s3 cp "$FILE" "s3://${{ secrets.B2_BUCKET_NAME }}/${BACKUP_PREFIX}/$FILE" \
+            --endpoint-url "${{ secrets.B2_ENDPOINT }}"
+          echo "Uploaded $FILE"
